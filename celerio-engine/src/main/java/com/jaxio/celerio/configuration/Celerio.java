@@ -22,6 +22,7 @@ import com.jaxio.celerio.configuration.entity.EnumConfig;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlElementWrapper;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
 
 import java.util.List;
 
@@ -30,6 +31,7 @@ import static com.jaxio.celerio.configuration.Util.firstNonNull;
 import static com.jaxio.celerio.configuration.Util.nonNull;
 
 @XmlRootElement(name = "celerio", namespace = "http://www.jaxio.com/schema/celerio")
+@XmlType(propOrder = {"includes", "configuration", "entityConfigs", "sharedEnumConfigs"})
 public class Celerio {
     private List<Include> includes = newArrayList();
     private Configuration configuration = new Configuration();
@@ -39,6 +41,8 @@ public class Celerio {
     /*
      * For large projects, you can split the content of the entityConfigs tag into multiple files and 'include' the files here.
      */
+    @XmlElementWrapper(name = "includes")
+    @XmlElement(name = "include")
     public List<Include> getIncludes() {
         return includes;
     }
@@ -109,7 +113,7 @@ public class Celerio {
      * Configure enums that will be used in multiple entities, and referenced by their name in ColumnConfig
      */
     @XmlElementWrapper(name = "sharedEnumConfigs")
-    @XmlElement(name = "enumConfig")
+    @XmlElement(name = "sharedEnumConfig")
     public List<EnumConfig> getSharedEnumConfigs() {
         return sharedEnumConfigs;
     }

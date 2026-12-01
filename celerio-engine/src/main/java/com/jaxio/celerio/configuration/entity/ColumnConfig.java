@@ -16,12 +16,19 @@
 
 package com.jaxio.celerio.configuration.entity;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import com.google.common.base.Predicate;
 import com.jaxio.celerio.configuration.MetaAttribute;
 import com.jaxio.celerio.configuration.database.JdbcType;
 import com.jaxio.celerio.util.MappedType;
 import lombok.Getter;
 import lombok.Setter;
+
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlElementWrapper;
+import javax.xml.bind.annotation.XmlTransient;
+import javax.xml.bind.annotation.XmlType;
 
 import java.util.List;
 
@@ -32,7 +39,10 @@ import static java.lang.Boolean.TRUE;
 import static org.apache.commons.lang.StringUtils.isNotBlank;
 
 @Setter
+@XmlType(propOrder = {"labels", "usages", "enumConfig", "safeHtml", "generatedValue", "genericGenerator", "indexedField", "customAnnotations", "metaAttributes", "manyToOneConfig", "oneToManyConfig", "oneToOneConfig", "inverseOneToOneConfig", "manyToManyConfig"})
 public class ColumnConfig {
+    private static final String GUAVA_PREDICATE_SONAR_RULE = "java:S4738";
+
     protected List<Label> labels;
     protected List<String> usages = newArrayList();
     protected EnumConfig enumConfig = new EnumConfig();
@@ -93,6 +103,7 @@ public class ColumnConfig {
     protected Boolean unique;
     protected Boolean version;
     protected Boolean visible;
+    @XmlAttribute(name = "password")
     protected Boolean password;
     // relation
     protected String targetTableName;
@@ -104,6 +115,8 @@ public class ColumnConfig {
     /*
      * The labels for this attribute. They appear in the entity properties file located under 'src/main/resources/localization/domain'.
      */
+    @XmlElementWrapper(name = "labels")
+    @XmlElement(name = "label")
     public List<Label> getLabels() {
         return labels;
     }
@@ -111,6 +124,8 @@ public class ColumnConfig {
     /*
      * For future uses
      */
+    @XmlElementWrapper(name = "usages")
+    @XmlElement(name = "usage")
     public List<String> getUsages() {
         return usages;
     }
@@ -155,6 +170,7 @@ public class ColumnConfig {
     /*
      * References a shared enum name by its name. You cannot have both an enum configuration, and a shared enum name.
      */
+    @XmlAttribute(name = "sharedEnumName")
     public String getSharedEnumName() {
         return sharedEnumName;
     }
@@ -173,6 +189,7 @@ public class ColumnConfig {
     /*
      * The base label for this column. You may either set it here or in a nested labels/label.
      */
+    @XmlAttribute(name = "label")
     public String getLabel() {
         return label;
     }
@@ -213,6 +230,8 @@ public class ColumnConfig {
     /*
      * List of custom annotations to apply on this property.
      */
+    @XmlElementWrapper(name = "customAnnotations")
+    @XmlElement(name = "customAnnotation")
     public List<CustomAnnotation> getCustomAnnotations() {
         return customAnnotations;
     }
@@ -233,6 +252,7 @@ public class ColumnConfig {
     /*
      * If set to true, the column will be ignored. Make sure you do not ignore not null columns.
      */
+    @XmlAttribute(name = "ignore")
     public Boolean getIgnore() {
         return ignore;
     }
@@ -244,6 +264,7 @@ public class ColumnConfig {
     /*
      * Override the default JdbcType.
      */
+    @XmlAttribute(name = "type")
     public JdbcType getType() {
         return type;
     }
@@ -251,6 +272,7 @@ public class ColumnConfig {
     /*
      * Force the Java mapped type for this column instead of relying on Celerio's conventions.
      */
+    @XmlAttribute(name = "mappedType")
     public MappedType getMappedType() {
         return mappedType;
     }
@@ -259,6 +281,7 @@ public class ColumnConfig {
      * Should the mapped property be lazy loaded ? If yes, the annotation <code>@Basic(fetch = FetchType.LAZY)</code> is used. Defaults to 'true' for CLOB, BLOB
      * or BYTES mapped types.
      */
+    @XmlAttribute(name = "lazy")
     public Boolean getLazy() {
         return lazy;
     }
@@ -271,6 +294,7 @@ public class ColumnConfig {
      * The Java field name defaults to a name derived from the column,
      * such as {@code firstName} for {@code first_name}.
      */
+    @XmlAttribute(name = "fieldName")
     public String getFieldName() {
         return fieldName;
     }
@@ -278,6 +302,7 @@ public class ColumnConfig {
     /*
      * Allows you to use JPA secondary table if you set a table name that is different from the entity table name. Default to the entity table name.
      */
+    @XmlAttribute(name = "tableName")
     public String getTableName() {
         return tableName;
     }
@@ -293,6 +318,7 @@ public class ColumnConfig {
     /*
      * The mandatory column name.
      */
+    @XmlAttribute(name = "columnName")
     public String getColumnName() {
         return columnName;
     }
@@ -304,6 +330,7 @@ public class ColumnConfig {
     /*
      * Override the column size defined in the Metadata. Defaults to the size found when reversing the database schema.
      */
+    @XmlAttribute(name = "size")
     public Integer getSize() {
         return size;
     }
@@ -315,6 +342,7 @@ public class ColumnConfig {
     /*
      * Minimum length for String or else. When present it is used in the @Size validation annotation. No default value.
      */
+    @XmlAttribute(name = "min")
     public Integer getMin() {
         return min;
     }
@@ -326,6 +354,7 @@ public class ColumnConfig {
     /*
      * Maximum value for this attribute. No default value.
      */
+    @XmlAttribute(name = "max")
     public Integer getMax() {
         return max;
     }
@@ -333,6 +362,7 @@ public class ColumnConfig {
     /*
      * Override the column ordinal position defined in the Metadata. Defaults to the ordinal position found when reversing the database schema.
      */
+    @XmlAttribute(name = "ordinalPosition")
     public Integer getOrdinalPosition() {
         return ordinalPosition;
     }
@@ -340,6 +370,7 @@ public class ColumnConfig {
     /*
      * The order of appearance of this column in forms, from top to bottom and in search results, from left to right. It defaults to the ordinal position.
      */
+    @XmlAttribute(name = "displayOrder")
     public Integer getDisplayOrder() {
         return displayOrder;
     }
@@ -348,6 +379,7 @@ public class ColumnConfig {
      * The order of appearance of this column in edit forms, from top to bottom, from left to right.
      * It defaults to the display order, or in last resort to the ordinal position.
      */
+    @XmlAttribute(name = "formFieldOrder")
     public Integer getFormFieldOrder() {
         return formFieldOrder;
     }
@@ -356,6 +388,7 @@ public class ColumnConfig {
      * The order of appearance of this column in search forms, from top to bottom, from left to right.
      * It defaults to the display order, or in last resort to the ordinal position.
      */
+    @XmlAttribute(name = "searchFieldOrder")
     public Integer getSearchFieldOrder() {
         return searchFieldOrder;
     }
@@ -364,6 +397,7 @@ public class ColumnConfig {
      * The order of appearance of this column in tables (search results or one to many), from left to right.
      * It defaults to the display order, or in last resort to the ordinal position.
      */
+    @XmlAttribute(name = "searchResultOrder")
     public Integer getSearchResultOrder() {
         return searchResultOrder;
     }
@@ -371,6 +405,7 @@ public class ColumnConfig {
     /*
      * Sets the 'type' attribute passed to the 'org.hibernate.annotations.Type' annotation. By default, no Type annotation is used.
      */
+    @XmlAttribute(name = "typeConverter")
     public String getTypeConverter() {
         return typeConverter;
     }
@@ -380,6 +415,7 @@ public class ColumnConfig {
      * than one column. If set to true, the property will be used in equals/hashCode methods. As soon as you declare this attribute on a property, convention no
      * longer applies for the entity.
      */
+    @XmlAttribute(name = "businessKey")
     public Boolean getBusinessKey() {
         return businessKey;
     }
@@ -392,6 +428,7 @@ public class ColumnConfig {
      * Allows you to override the getter in a sub-class that extends the base entity. <br>
      * If set to true, all the annotations for the corresponding getter will be commented and a @Transient annotation will be set.
      */
+    @XmlAttribute(name = "asTransient")
     public Boolean getAsTransient() {
         return asTransient;
     }
@@ -404,6 +441,7 @@ public class ColumnConfig {
      * Override the comment defined in the Metadata. The comment that will be inserted as JavaDoc in the corresponding getter method. Defaults to the comment
      * found when reversing the database schema.
      */
+    @XmlAttribute(name = "comment")
     public String getComment() {
         return comment;
     }
@@ -415,6 +453,7 @@ public class ColumnConfig {
     /*
      * Override the column decimal digits defined in the Metadata. Defaults to the decimal digits found when reversing the database schema.
      */
+    @XmlAttribute(name = "decimalDigits")
     public Integer getDecimalDigits() {
         return decimalDigits;
     }
@@ -422,6 +461,7 @@ public class ColumnConfig {
     /*
      * Override the default value defined in the Metadata. Defaults to the default value found when reversing the database schema.
      */
+    @XmlAttribute(name = "defaultValue")
     public String getDefaultValue() {
         return defaultValue;
     }
@@ -433,6 +473,7 @@ public class ColumnConfig {
     /*
      * Indicates whether the possible values held by this column are used as keys to resolve the associated localized values.
      */
+    @XmlAttribute(name = "messageKey")
     public Boolean getMessageKey() {
         return messageKey;
     }
@@ -440,6 +481,7 @@ public class ColumnConfig {
     /*
      * Does this column contain html? When true, some special escaping on the front is performed.
      */
+    @XmlAttribute(name = "html")
     public Boolean getHtml() {
         return html;
     }
@@ -452,6 +494,7 @@ public class ColumnConfig {
      * If this column represents a foreign key that points to the target of a ManyToMany association it can be set to true to change the default inverse side of
      * the ManyToMany association. By convention, the column with the highest ordinal position refers to the inverse side.
      */
+    @XmlAttribute(name = "inverse")
     public Boolean getInverse() {
         return inverse;
     }
@@ -459,6 +502,7 @@ public class ColumnConfig {
     /*
      * If this column represents an importedKey, should it be bidirectionnal or unidirectionnal
      */
+    @XmlAttribute(name = "associationDirection")
     public AssociationDirection getAssociationDirection() {
         return associationDirection;
     }
@@ -466,6 +510,7 @@ public class ColumnConfig {
     /*
      * If this column represents an importedKey, and the column is unique, should the one to one be handled via a collection ?
      */
+    @XmlAttribute(name = "enableOneToVirtualOne")
     public Boolean getEnableOneToVirtualOne() {
         return enableOneToVirtualOne;
     }
@@ -474,6 +519,7 @@ public class ColumnConfig {
      * Override the autoIncrement value defined in the Metadata. You should use it only in case your driver is unable to determine whether the primary key is
      * auto incremented or not.
      */
+    @XmlAttribute(name = "autoIncrement")
     public Boolean getAutoIncrement() {
         return autoIncrement;
     }
@@ -481,6 +527,7 @@ public class ColumnConfig {
     /*
      * Override the nullable value defined in the Metadata. Defaults to the nullable value found when reversing the database schema.
      */
+    @XmlAttribute(name = "nullable")
     public Boolean getNullable() {
         return nullable;
     }
@@ -489,6 +536,7 @@ public class ColumnConfig {
      * Should this column appear in edit form? By default, most columns appear in the edit form. Note that this configuration is taken into account only if at
      * least one of the entity's columnConfig formField attribute (could be this one) is set to true.
      */
+    @XmlAttribute(name = "formField")
     public Boolean getFormField() {
         return formField;
     }
@@ -500,6 +548,7 @@ public class ColumnConfig {
     /*
      * Should this column appear in search form?
      */
+    @XmlAttribute(name = "searchField")
     public Boolean getSearchField() {
         return searchField;
     }
@@ -511,6 +560,7 @@ public class ColumnConfig {
     /*
      * Should this column appear in search results?
      */
+    @XmlAttribute(name = "searchResult")
     public Boolean getSearchResult() {
         return searchResult;
     }
@@ -522,6 +572,7 @@ public class ColumnConfig {
     /*
      * Should this column be part of the label representation
      */
+    @XmlAttribute(name = "selectLabel")
     public Boolean getSelectLabel() {
         return selectLabel;
     }
@@ -529,6 +580,7 @@ public class ColumnConfig {
     /*
      * Override the uniqueness defined in the indexes from the metadata.
      */
+    @XmlAttribute(name = "unique")
     public Boolean getUnique() {
         return unique;
     }
@@ -536,6 +588,7 @@ public class ColumnConfig {
     /*
      * Should this column be visible to the users ?
      */
+    @XmlAttribute(name = "visible")
     public Boolean getVisible() {
         return visible;
     }
@@ -544,6 +597,7 @@ public class ColumnConfig {
      * Should this column be used to provide optimistic locking? If true, this column will be mapped with a @Version annotation providing the mapped type is
      * compatible with @Version expected type. Defaults to true if the fieldName is "version" and if the mapped type is compatible with @Version.
      */
+    @XmlAttribute(name = "version")
     public Boolean getVersion() {
         return version;
     }
@@ -552,6 +606,7 @@ public class ColumnConfig {
      * If you use a legacy database schema that does not declare foreign keys, you can manually set the target table name. If you do, you may also need to set
      * the targetColumnName. This attribute is not taken into account if a foreign key is already declared in your schema.
      */
+    @XmlAttribute(name = "targetTableName")
     public String getTargetTableName() {
         return targetTableName;
     }
@@ -564,6 +619,7 @@ public class ColumnConfig {
      * Once you have set the targetTableName, you can adjust the targetColumnName if it is different from the primaryKey column. Defaults to the
      * targetTableName's primary key column.
      */
+    @XmlAttribute(name = "targetColumnName")
     public String getTargetColumnName() {
         return targetColumnName;
     }
@@ -617,27 +673,31 @@ public class ColumnConfig {
     /*
      * Should this column be considered as storing a password ? This will impact input types attribute on the web tier.
      */
+    @XmlTransient
     public Boolean getPassword() {
         return password;
     }
 
+    @XmlTransient
     public Boolean isPassword() {
         return TRUE == getPassword();
     }
 
-    @SuppressWarnings("java:S4738") // Template packs use these Guava predicate types.
+    @SuppressWarnings(GUAVA_PREDICATE_SONAR_RULE) // Template packs use these Guava predicate types.
     public static Predicate<ColumnConfig> SEARCH_RESULT = ColumnConfig::hasTrueSearchResult;
 
-    @SuppressWarnings("java:S4738") // Template packs use these Guava predicate types.
+    @SuppressWarnings(GUAVA_PREDICATE_SONAR_RULE) // Template packs use these Guava predicate types.
     public static Predicate<ColumnConfig> SEARCH_FIELD = ColumnConfig::hasTrueSearchField;
 
-    @SuppressWarnings("java:S4738") // Template packs use these Guava predicate types.
+    @SuppressWarnings(GUAVA_PREDICATE_SONAR_RULE) // Template packs use these Guava predicate types.
     public static Predicate<ColumnConfig> FORM_FIELD = ColumnConfig::hasTrueFormField;
 
 
     /**
      * Meta attributes are free form key value pairs.
      */
+    @XmlElementWrapper(name = "metaAttributes")
+    @XmlElement(name = "metaAttribute")
     public List<MetaAttribute> getMetaAttributes() {
         return metaAttributes;
     }

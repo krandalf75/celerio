@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration.convention;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -35,7 +37,18 @@ public class XmlFormatter {
      * Enable Formatter for all XML generated file. Default to false. Note: currently formatting sort attributes in alphabetical order. This is not convenient
      * for certain tags.
      */
+    @XmlAttribute(name = "enableXmlFormatter")
     public boolean isEnableXmlFormatter() {
         return enableXmlFormatter;
+    }    @XmlAttribute(name = "indent")
+    public Integer getIndent() {
+        return indent;
     }
+
+    @XmlAttribute(name = "maximumLineWidth")
+    public Integer getMaximumLineWidth() {
+        return maximumLineWidth;
+    }
+
+
 }

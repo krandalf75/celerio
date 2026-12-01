@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration.convention;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import lombok.Setter;
 
 import java.util.regex.Pattern;
@@ -37,6 +39,7 @@ public class Renamer {
      * The regular expression to apply on the column name. For example, assuming you want to remove from all column names the prefix string that consists of 3
      * chars and a '_', you can use 'regexp="^.{3}_" replace=""' or 'regexp="^qrtz_" replace="Quartz_"'
      */
+    @XmlAttribute(name = "regexp")
     public String getRegexp() {
         return regexp;
     }
@@ -45,6 +48,7 @@ public class Renamer {
      * The replacement String. For example, assuming you want to remove from all column names the prefix string that consists of 3 chars and a '_', you can use
      * 'regexp="^.{3}_" replace=""' or 'regexp="^qrtz_" replace="Quartz_"'
      */
+    @XmlAttribute(name = "replace")
     public String getReplace() {
         return replace;
     }

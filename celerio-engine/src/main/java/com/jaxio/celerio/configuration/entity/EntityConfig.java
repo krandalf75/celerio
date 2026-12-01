@@ -26,7 +26,11 @@ import lombok.extern.slf4j.Slf4j;
 
 import javax.persistence.InheritanceType;
 import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlElementWrapper;
 import javax.xml.bind.annotation.XmlTransient;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.bind.Unmarshaller;
 import java.util.List;
 import java.util.Map;
 
@@ -44,6 +48,7 @@ import static org.springframework.util.StringUtils.hasLength;
  */
 @Setter
 @Slf4j
+@XmlType(propOrder = {"cacheConfig", "usages", "labels", "inheritance", "extendsClass", "implementsInterfaces", "metaAttributes", "columnConfigs", "customAnnotations"})
 public class EntityConfig implements CacheConfigGetter {
     private Boolean skip;
     private String entityName;
@@ -73,6 +78,16 @@ public class EntityConfig implements CacheConfigGetter {
     // Ignored by JIBX thanks to src/main/config/customization.xml
     private Map<String, ColumnConfig> columnConfigByColumnName = newHashMap();
 
+    @XmlTransient
+    public String getCatalog() {
+        return catalog;
+    }
+
+    @XmlTransient
+    public String getSchemaName() {
+        return schemaName;
+    }
+
     /*
      * The 2d level cache configuration for this entity.
      */
@@ -83,6 +98,8 @@ public class EntityConfig implements CacheConfigGetter {
     /*
      * Free parameters. Not used internally.
      */
+    @XmlElementWrapper(name = "usages")
+    @XmlElement(name = "usage")
     public List<String> getUsages() {
         return usages;
     }
@@ -109,6 +126,7 @@ public class EntityConfig implements CacheConfigGetter {
         }
     }
 
+    @XmlAttribute(name = "skip")
     public Boolean getSkip() {
         return skip;
     }
@@ -134,6 +152,7 @@ public class EntityConfig implements CacheConfigGetter {
      * Allows you to specify the sequence name to use in order to generate this entity pk value. When a sequence name is provided the corresponding @SequenceGenerator
      * and @GeneratedValue annotations are added to the primary key attribute.
      */
+    @XmlAttribute(name = "sequenceName")
     public String getSequenceName() {
         return sequenceName;
     }
@@ -165,6 +184,7 @@ public class EntityConfig implements CacheConfigGetter {
     /*
      * Should this entity be annotated with hibernate search @Indexed annotation? False by default, unless if one columnConfig is marked as indexed.
      */
+    @XmlAttribute(name = "indexed")
     public Boolean getIndexed() {
         return indexed;
     }
@@ -176,6 +196,8 @@ public class EntityConfig implements CacheConfigGetter {
     /*
      * The labels for this entity. They appear in the entity properties file located under 'src/main/resources/localization/domain'.
      */
+    @XmlElementWrapper(name = "labels")
+    @XmlElement(name = "label")
     public List<Label> getLabels() {
         return labels;
     }
@@ -194,6 +216,7 @@ public class EntityConfig implements CacheConfigGetter {
      * consider this table as a middle table, even if it has other regular columns. A regular column is a column that is neither a primary key nor a version
      * (i.e. optimistic lock).
      */
+    @XmlAttribute(name = "middleTable")
     public Boolean getMiddleTable() {
         return middleTable;
     }
@@ -205,6 +228,7 @@ public class EntityConfig implements CacheConfigGetter {
     /*
      * The comment that will be inserted in this entity's JavaDoc.
      */
+    @XmlAttribute(name = "comment")
     public String getComment() {
         return comment;
     }
@@ -225,6 +249,7 @@ public class EntityConfig implements CacheConfigGetter {
      * Allows you to override the default root package.<br>
      * Example: com.yourcompany
      */
+    @XmlAttribute(name = "rootPackage")
     public String getRootPackage() {
         return rootPackage;
     }
@@ -233,6 +258,7 @@ public class EntityConfig implements CacheConfigGetter {
      * When you define a sub-package, the resulting entity's package becomes <code>rootPackage.domain.subPackage</code>
      * instead of <code>rootPackage.domain</code>. There is no sub-package by default.
      */
+    @XmlAttribute(name = "subPackage")
     public String getSubPackage() {
         return subPackage;
     }
@@ -240,6 +266,7 @@ public class EntityConfig implements CacheConfigGetter {
     /*
      * The base label for this entity. You may either set it here or in a nested labels/label.
      */
+    @XmlAttribute(name = "label")
     public String getLabel() {
         return label;
     }
@@ -248,6 +275,7 @@ public class EntityConfig implements CacheConfigGetter {
      * It is pertinent only if this entity's table plays the role of a middle table in a many-to-many association.
      * In that case you can use this parameter to set the many-to-many association direction.
      */
+    @XmlAttribute(name = "associationDirection")
     public AssociationDirection getAssociationDirection() {
         return associationDirection;
     }
@@ -274,6 +302,7 @@ public class EntityConfig implements CacheConfigGetter {
     /*
      * You can override the default collection type for this entity
      */
+    @XmlAttribute(name = "collectionType")
     public CollectionType getCollectionType() {
         return collectionType;
     }
@@ -296,6 +325,8 @@ public class EntityConfig implements CacheConfigGetter {
     /*
      * Specify the extra interfaces that this entity should implement.
      */
+    @XmlElementWrapper(name = "implementsInterfaces")
+    @XmlElement(name = "implementsInterface")
     public List<ImplementsInterface> getImplementsInterfaces() {
         return implementsInterfaces;
     }
@@ -307,6 +338,8 @@ public class EntityConfig implements CacheConfigGetter {
     /*
      * Meta attributes are free form key value pairs.
      */
+    @XmlElementWrapper(name = "metaAttributes")
+    @XmlElement(name = "metaAttribute")
     public List<MetaAttribute> getMetaAttributes() {
         return metaAttributes;
     }
@@ -319,8 +352,15 @@ public class EntityConfig implements CacheConfigGetter {
      * This entity's columnConfigs. Note that for entities without inheritance or for entities with a JOIN inheritance strategy, if a column is present in the
      * table's meta data but has no corresponding entityConfig in this list, then an entityConfig is created by default and added automatically to this list.
      */
+    @XmlElementWrapper(name = "columnConfigs")
+    @XmlElement(name = "columnConfig")
     public List<ColumnConfig> getColumnConfigs() {
         return columnConfigs;
+    }
+
+    /** Rebuilds the lookup after JAXB populates the wrapped column list. */
+    private void afterUnmarshal(Unmarshaller unmarshaller, Object parent) {
+        setColumnConfigs(columnConfigs);
     }
 
     public void setColumnConfigs(List<ColumnConfig> columnConfigs) {
@@ -371,6 +411,8 @@ public class EntityConfig implements CacheConfigGetter {
     /*
      * List of custom annotations to apply on this entity.
      */
+    @XmlElementWrapper(name = "customAnnotations")
+    @XmlElement(name = "customAnnotation")
     public List<CustomAnnotation> getCustomAnnotations() {
         return customAnnotations;
     }

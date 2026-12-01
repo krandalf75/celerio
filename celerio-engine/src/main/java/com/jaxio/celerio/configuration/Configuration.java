@@ -24,6 +24,9 @@ import org.springframework.util.StringUtils;
 
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlElementWrapper;
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.bind.annotation.XmlTransient;
 
 import java.util.List;
 
@@ -36,6 +39,7 @@ import static com.jaxio.celerio.configuration.Util.nonNull;
 import static com.jaxio.celerio.configuration.entity.AssociationDirection.UNIDIRECTIONAL;
 import static org.apache.commons.lang.WordUtils.capitalize;
 
+@XmlType(propOrder = {"celerioTemplateContext", "packs", "modules", "customModules", "filenames", "templates", "tables", "sequences", "numberMappings", "dateMappings", "defaultEntityCacheConfig", "defaultManyToOneConfig", "defaultOneToManyConfig", "defaultOneToOneConfig", "defaultInverseOneToOneConfig", "defaultManyToManyConfig", "defaultInverseManyToManyConfig", "conventions", "metaAttributes", "generation", "headerComment", "restriction"})
 public class Configuration {
     private static final boolean DEFAULT_ENABLE_ONE_TO_VIRTUAL_ONE = false;
 
@@ -67,6 +71,16 @@ public class Configuration {
     @Getter
     @Setter
     private TrueFalse jpaUseSchema = TrueFalse.FALSE;
+
+    @XmlTransient
+    public TrueFalse getJpaUseCatalog() {
+        return jpaUseCatalog;
+    }
+
+    @XmlTransient
+    public TrueFalse getJpaUseSchema() {
+        return jpaUseSchema;
+    }
 
     protected String applicationName = "application";
     @Setter
@@ -127,6 +141,8 @@ public class Configuration {
     /*
      * List of modules enabled during the generation. Modules are cross cutting functionalities that span across packs.
      */
+    @XmlElementWrapper(name = "modules")
+    @XmlElement(name = "module")
     public List<Module> getModules() {
         return modules;
     }
@@ -150,6 +166,8 @@ public class Configuration {
     /*
      * List of custom modules enabled during the generation. Modules are cross cutting functionalities that span across packs.
      */
+    @XmlElementWrapper(name = "customModules")
+    @XmlElement(name = "customModule")
     public List<String> getCustomModules() {
         return customModules;
     }
@@ -161,6 +179,8 @@ public class Configuration {
     /*
      * Control the generation output by filtering the generated files based on their filename.
      */
+    @XmlElementWrapper(name = "filenames")
+    @XmlElement(name = "filename")
     public List<Pattern> getFilenames() {
         return filenames;
     }
@@ -191,6 +211,8 @@ public class Configuration {
     /*
      * Control the generation output by filtering the execution of the generation templates based on their filename.
      */
+    @XmlElementWrapper(name = "templates")
+    @XmlElement(name = "template")
     public List<Pattern> getTemplates() {
         return templates;
     }
@@ -245,6 +267,8 @@ public class Configuration {
     /*
      * Defines sequence names based on table name
      */
+    @XmlElementWrapper(name = "sequences")
+    @XmlElement(name = "sequence")
     public List<SequencePattern> getSequences() {
         return sequences;
     }
@@ -256,6 +280,8 @@ public class Configuration {
     /*
      * The list of number mappings. The first match is used. If no match is found, convention applies.
      */
+    @XmlElementWrapper(name = "numberMappings")
+    @XmlElement(name = "numberMapping")
     public List<NumberMapping> getNumberMappings() {
         return numberMappings;
     }
@@ -267,6 +293,8 @@ public class Configuration {
     /*
      * The list of date mappings. The first match is used. If no match is found, convention applies.
      */
+    @XmlElementWrapper(name = "dateMappings")
+    @XmlElement(name = "dateMapping")
     public List<DateMapping> getDateMappings() {
         return dateMappings;
     }
@@ -384,6 +412,8 @@ public class Configuration {
     /*
      * For future use
      */
+    @XmlElementWrapper(name = "metaAttributes")
+    @XmlElement(name = "metaAttribute")
     public List<MetaAttribute> getMetaAttributes() {
         return metaAttributes;
     }
@@ -406,6 +436,7 @@ public class Configuration {
     /*
      * Choose the default association direction
      */
+    @XmlAttribute(name = "associationDirection")
     public AssociationDirection getAssociationDirection() {
         return associationDirection;
     }
@@ -425,6 +456,7 @@ public class Configuration {
      * Specify the default application name that is used in the generated pom.xml. It should be one word, no space.<br>
      * Example: casino
      */
+    @XmlAttribute(name = "applicationName")
     public String getApplicationName() {
         return applicationName;
     }
@@ -439,6 +471,7 @@ public class Configuration {
      * Specify the default root package for all the generated java code<br>
      * Example: com.mycompany
      */
+    @XmlAttribute(name = "rootPackage")
     public String getRootPackage() {
         return rootPackage;
     }

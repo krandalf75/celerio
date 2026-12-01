@@ -23,10 +23,12 @@ import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
 
 @Data
 @XmlRootElement(name = "celerioPack", namespace = "http://www.jaxio.com/schema/celerio")
 @XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(propOrder = {"packName", "packDescription", "packDescription2", "packCommand", "packCommandHelp", "projectLink", "celerioTemplateContext"})
 public class CelerioPack {
     @XmlElement(name = "packName")
     private Value packName;

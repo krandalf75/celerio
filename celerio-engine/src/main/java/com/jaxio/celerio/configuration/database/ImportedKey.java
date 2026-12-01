@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration.database;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -44,6 +46,7 @@ public class ImportedKey {
     /*
      * Foreign key column name
      */
+    @XmlAttribute(name = "fkColumnName")
     public String getFkColumnName() {
         return fkColumnName;
     }
@@ -51,6 +54,7 @@ public class ImportedKey {
     /*
      * Foreign key name
      */
+    @XmlAttribute(name = "fkName")
     public String getFkName() {
         return fkName;
     }
@@ -58,6 +62,7 @@ public class ImportedKey {
     /*
      * Primary key column name being imported
      */
+    @XmlAttribute(name = "pkColumnName")
     public String getPkColumnName() {
         return pkColumnName;
     }
@@ -65,6 +70,7 @@ public class ImportedKey {
     /*
      * Primary key table name being imported
      */
+    @XmlAttribute(name = "pkTableName")
     public String getPkTableName() {
         return pkTableName;
     }

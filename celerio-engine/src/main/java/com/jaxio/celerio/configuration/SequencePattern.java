@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import lombok.Setter;
 import org.springframework.util.AntPathMatcher;
 
@@ -59,6 +61,7 @@ public class SequencePattern {
      * <li>TBL_* - matches all tables whose name starts with TBL_, for example TBL_USER</li>
      * </ul>
      */
+    @XmlAttribute(name = "tableNamePattern")
     public String getTableNamePattern() {
         return tableNamePattern;
     }
@@ -67,6 +70,7 @@ public class SequencePattern {
      * The sequence name to use for the entity that is associated with the matching table. You can use the magic '{TABLE_NAME}' token which is replaced with the
      * corresponding table name. For example: SEQ_{TABLE_NAME}.
      */
+    @XmlAttribute(name = "sequenceName")
     public String getSequenceName() {
         return sequenceName;
     }
@@ -76,6 +80,7 @@ public class SequencePattern {
     /**
      * (Optional) The catalog of the sequence generator.
      */
+    @XmlAttribute(name = "catalog")
     public String getCatalog() {
         return catalog;
     }
@@ -87,6 +92,7 @@ public class SequencePattern {
     /**
      *  (Optional) The schema of the sequence generator.
      */
+    @XmlAttribute(name = "schema")
     public String getSchema() {
         return schema;
     }
@@ -99,6 +105,7 @@ public class SequencePattern {
      * (Optional) The value from which the sequence object
      * is to start generating. Defaults to 1.
      */
+    @XmlAttribute(name = "initialValue")
     public Integer getInitialValue() {
         return initialValue;
     }
@@ -111,6 +118,7 @@ public class SequencePattern {
      * (Optional) The amount to increment by when allocating
      * sequence numbers from the sequence. Defaults to 50.
      */
+    @XmlAttribute(name = "allocationSize")
     public Integer getAllocationSize() {
         return allocationSize;
     }

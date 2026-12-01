@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import lombok.Data;
 
 import static com.jaxio.celerio.configuration.Util.firstNonNull;
@@ -27,5 +29,15 @@ public class EclipseFormatter {
 
     public void setFormatterChoice(FormatterEnum formatterChoice) {
         this.formatterChoice = firstNonNull(formatterChoice, this.formatterChoice);
+    }    @XmlAttribute(name = "formatterFile")
+    public String getFormatterFile() {
+        return formatterFile;
     }
+
+    @XmlAttribute(name = "formatterChoice")
+    public FormatterEnum getFormatterChoice() {
+        return formatterChoice;
+    }
+
+
 }

@@ -20,6 +20,7 @@ import lombok.Setter;
 import org.apache.commons.lang.StringUtils;
 
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlElementWrapper;
 import javax.xml.bind.annotation.XmlTransient;
@@ -35,6 +36,7 @@ import static com.jaxio.celerio.configuration.Util.nonNull;
 import static com.jaxio.celerio.configuration.database.Table.keyForMap;
 
 @XmlRootElement(name = "metadata", namespace = "http://www.jaxio.com/schema/celerio")
+@XmlType(propOrder = {"jdbcConnectivity", "databaseInfo", "tables"})
 public class Metadata {
     @Setter
     private JdbcConnectivity jdbcConnectivity = new JdbcConnectivity();

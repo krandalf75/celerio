@@ -16,6 +16,12 @@
 
 package com.jaxio.celerio.configuration.database;
 
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlElementWrapper;
+import javax.xml.bind.annotation.XmlTransient;
+import javax.xml.bind.annotation.XmlType;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -25,6 +31,7 @@ import static com.google.common.collect.Lists.newArrayList;
 import static com.jaxio.celerio.configuration.Util.nonNull;
 import static org.springframework.util.StringUtils.hasLength;
 
+@XmlType(propOrder = {"tableNamePatterns", "tableTypes"})
 public class JdbcConnectivity {
     @Setter
     private String driver;
@@ -61,7 +68,7 @@ public class JdbcConnectivity {
     private String catalog;
     private List<TableType> tableTypes = newArrayList();
 
-    @Getter
+    @Getter(onMethod_ = @XmlTransient)
     @Setter
     private String jdbcReverseTypes;
 
@@ -76,6 +83,7 @@ public class JdbcConnectivity {
      * Jdbc driver name<br>
      * Example: org.h2.Driver
      */
+    @XmlAttribute(name = "driver")
     public String getDriver() {
         return driver;
     }
@@ -84,6 +92,7 @@ public class JdbcConnectivity {
      * Jdbc driver group id<br>
      * Example:
      */
+    @XmlAttribute(name = "driverGroupId")
     public String getDriverGroupId() {
         return driverGroupId;
     }
@@ -92,6 +101,7 @@ public class JdbcConnectivity {
      * Jdbc driver artifact id<br>
      * Example:
      */
+    @XmlAttribute(name = "driverArtifactId")
     public String getDriverArtifactId() {
         return driverArtifactId;
     }
@@ -100,6 +110,7 @@ public class JdbcConnectivity {
      * Jdbc driver artifact id version<br>
      * Example:
      */
+    @XmlAttribute(name = "driverArtifactIdVersion")
     public String getDriverArtifactIdVersion() {
         return driverArtifactIdVersion;
     }
@@ -108,6 +119,7 @@ public class JdbcConnectivity {
      * Jdbc hibernate dialect<br>
      * Example:
      */
+    @XmlAttribute(name = "hibernateDialect")
     public String getHibernateDialect() {
         return hibernateDialect;
     }
@@ -116,6 +128,7 @@ public class JdbcConnectivity {
      * SQL delimiter<br>
      * Example: ; or /
      */
+    @XmlAttribute(name = "sqlDelimiter")
     public String getSqlDelimiter() {
         return sqlDelimiter;
     }
@@ -125,6 +138,7 @@ public class JdbcConnectivity {
      * Jdbc url connection<br>
      * Example: Jdbc:h2:~/mydatabase
      */
+    @XmlAttribute(name = "url")
     public String getUrl() {
         return url;
     }
@@ -133,6 +147,7 @@ public class JdbcConnectivity {
      * Jdbc user<br>
      * Example: myuser
      */
+    @XmlAttribute(name = "user")
     public String getUser() {
         return user;
     }
@@ -141,10 +156,12 @@ public class JdbcConnectivity {
      * Jdbc password<br>
      * Example: mypassword
      */
+    @XmlAttribute(name = "password")
     public String getPassword() {
         return password;
     }
 
+    @XmlAttribute(name = "schemaName")
     public String getSchemaName() {
         return schemaName;
     }
@@ -153,6 +170,8 @@ public class JdbcConnectivity {
      * you can restrict table extraction using a pattern<br>
      * Example: PROJECT_%
      */
+    @XmlElementWrapper(name = "tableNamePatterns")
+    @XmlElement(name = "tableNamePattern")
     public List<String> getTableNamePatterns() {
         return tableNamePatterns;
     }
@@ -160,6 +179,8 @@ public class JdbcConnectivity {
     /*
      * Table types to retrieve
      */
+    @XmlElementWrapper(name = "tableTypes")
+    @XmlElement(name = "tableType")
     public List<TableType> getTableTypes() {
         return tableTypes;
     }
@@ -167,6 +188,7 @@ public class JdbcConnectivity {
     /*
      * Should Celerio retrieve remarks on oracle, beware this is a very time consuming operation
      */
+    @XmlAttribute(name = "oracleRetrieveRemarks")
     public boolean isOracleRetrieveRemarks() {
         return oracleRetrieveRemarks;
     }
@@ -174,6 +196,7 @@ public class JdbcConnectivity {
     /*
      * Should Celerio retrieve synonyms on oracle
      */
+    @XmlAttribute(name = "oracleRetrieveSynonyms")
     public boolean isOracleRetrieveSynonyms() {
         return oracleRetrieveSynonyms;
     }
@@ -182,6 +205,7 @@ public class JdbcConnectivity {
      * When false, no indexes is reversed at all.
      * @return
      */
+    @XmlAttribute(name = "reverseIndexes")
     public Boolean getReverseIndexes() {
         return reverseIndexes;
     }
@@ -194,6 +218,7 @@ public class JdbcConnectivity {
     /*
      * when true, reverse only indexes for unique values; when false, reverse indexes regardless of whether unique or not.
      */
+    @XmlAttribute(name = "reverseOnlyUniqueIndexes")
     public Boolean getReverseOnlyUniqueIndexes() {
         return reverseOnlyUniqueIndexes;
     }
@@ -208,6 +233,7 @@ public class JdbcConnectivity {
      * "" retrieves those without a catalog<br>
      * empty means that the catalog name should not be used to narrow the search
      */
+    @XmlAttribute(name = "catalog")
     public String getCatalog() {
         return catalog;
     }

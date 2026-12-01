@@ -16,6 +16,10 @@
 
 package com.jaxio.celerio.configuration;
 
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.bind.annotation.XmlElementWrapper;
+import javax.xml.bind.annotation.XmlElement;
+
 import com.jaxio.celerio.convention.ClassType;
 import com.jaxio.celerio.convention.GeneratedPackage;
 import com.jaxio.celerio.convention.WellKnownFolder;
@@ -26,6 +30,7 @@ import java.util.List;
 import static com.google.common.collect.Lists.newArrayList;
 import static com.jaxio.celerio.configuration.Util.nonNull;
 
+@XmlType(propOrder = {"classTypes", "wellKnownFolders", "generatedPackages"})
 public class Restriction {
     @NotNull
     private List<ClassType> classTypes = newArrayList();
@@ -37,6 +42,8 @@ public class Restriction {
     /*
      * Restrict the generation to the following classTypes
      */
+    @XmlElementWrapper(name = "classTypes")
+    @XmlElement(name = "classType")
     public List<ClassType> getClassTypes() {
         return this.classTypes;
     }
@@ -52,6 +59,8 @@ public class Restriction {
     /*
      * Restrict the generation to the following wellKnownFolders
      */
+    @XmlElementWrapper(name = "wellKnownFolders")
+    @XmlElement(name = "wellKnownFolder")
     public List<WellKnownFolder> getWellKnownFolders() {
         return this.wellKnownFolders;
     }
@@ -67,6 +76,8 @@ public class Restriction {
     /*
      * Restrict the generation to the following generatedPackages
      */
+    @XmlElementWrapper(name = "generatedPackages")
+    @XmlElement(name = "generatedPackage")
     public List<GeneratedPackage> getGeneratedPackages() {
         return this.generatedPackages;
     }

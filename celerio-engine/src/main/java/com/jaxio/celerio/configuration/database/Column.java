@@ -16,6 +16,11 @@
 
 package com.jaxio.celerio.configuration.database;
 
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlElementWrapper;
+import javax.xml.bind.annotation.XmlType;
+
 import com.jaxio.celerio.configuration.MetaAttribute;
 import lombok.Setter;
 
@@ -27,6 +32,7 @@ import static com.jaxio.celerio.configuration.Util.nonNull;
 /*
  * Configuration of a column, the data reflect the jdbc metadata
  */
+@XmlType(propOrder = {"enumValues", "metaAttributes"})
 public class Column {
     @Setter
     protected String columnDef;
@@ -52,6 +58,7 @@ public class Column {
     /*
      * Default value
      */
+    @XmlAttribute(name = "columnDef")
     public String getColumnDef() {
         return getDefaultValue(columnDef);
     }
@@ -59,6 +66,7 @@ public class Column {
     /*
      * The number of fractional digits
      */
+    @XmlAttribute(name = "decimalDigits")
     public int getDecimalDigits() {
         return decimalDigits;
     }
@@ -66,6 +74,7 @@ public class Column {
     /*
      * Column name
      */
+    @XmlAttribute(name = "name")
     public String getName() {
         return name;
     }
@@ -73,6 +82,7 @@ public class Column {
     /*
      * Is Auto Increment?
      */
+    @XmlAttribute(name = "autoIncrement")
     public Boolean getAutoIncrement() {
         return autoIncrement;
     }
@@ -80,6 +90,7 @@ public class Column {
     /*
      * Is NULL allowed ?
      */
+    @XmlAttribute(name = "nullable")
     public boolean isNullable() {
         return nullable;
     }
@@ -87,6 +98,7 @@ public class Column {
     /*
      * Index of column in table (starting at 1)
      */
+    @XmlAttribute(name = "ordinalPosition")
     public int getOrdinalPosition() {
         return ordinalPosition;
     }
@@ -94,6 +106,7 @@ public class Column {
     /*
      * Comment describing the column
      */
+    @XmlAttribute(name = "remarks")
     public String getRemarks() {
         return remarks;
     }
@@ -101,6 +114,7 @@ public class Column {
     /*
      * Column size. For char or date types this is the maximum number of characters, for numeric or decimal types this is precision.
      */
+    @XmlAttribute(name = "size")
     public int getSize() {
         return size;
     }
@@ -108,6 +122,7 @@ public class Column {
     /*
      * This column jdbc type
      */
+    @XmlAttribute(name = "type")
     public JdbcType getType() {
         return type;
     }
@@ -115,6 +130,8 @@ public class Column {
     /*
      * Enum values if the column represents an enum
      */
+    @XmlElementWrapper(name = "enumValues")
+    @XmlElement(name = "enumValue")
     public Set<String> getEnumValues() {
         return enumValues;
     }
@@ -138,6 +155,8 @@ public class Column {
     /*
      * Enum values if the column represents an enum
      */
+    @XmlElementWrapper(name = "metaAttributes")
+    @XmlElement(name = "metaAttribute")
     public Set<MetaAttribute> getMetaAttributes() {
         return metaAttributes;
     }

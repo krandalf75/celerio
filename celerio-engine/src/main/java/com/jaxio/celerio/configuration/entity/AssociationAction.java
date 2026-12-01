@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration.entity;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import lombok.Setter;
 
 @Setter
@@ -30,6 +32,7 @@ public class AssociationAction {
     /*
      * Generate code in order to create a new target entity from the source entity main edit page.
      */
+    @XmlAttribute(name = "create")
     public Boolean getCreate() {
         return create;
     }
@@ -37,6 +40,7 @@ public class AssociationAction {
     /*
      * Generate code in order to edit a target entity from the source entity main edit page.
      */
+    @XmlAttribute(name = "edit")
     public Boolean getEdit() {
         return edit;
     }
@@ -44,6 +48,7 @@ public class AssociationAction {
     /*
      * Generate code in order to view a target entity from the source entity main edit page.
      */
+    @XmlAttribute(name = "view")
     public Boolean getView() {
         return view;
     }
@@ -51,6 +56,7 @@ public class AssociationAction {
     /*
      * Generate code in order to select an existing target entity from the source entity main edit page. Note: it does not apply to one-to-many association.
      */
+    @XmlAttribute(name = "select")
     public Boolean getSelect() {
         return select;
     }
@@ -59,6 +65,7 @@ public class AssociationAction {
      * Generate code in order to select an existing target entity, using an autoComplete component, from the source entity main edit page. Note: it does not
      * apply to one-to-many association.
      */
+    @XmlAttribute(name = "autoComplete")
     public Boolean getAutoComplete() {
         return autoComplete;
     }
@@ -66,6 +73,7 @@ public class AssociationAction {
     /*
      * Generate code in order to remove a target entity from the source entity main edit page.
      */
+    @XmlAttribute(name = "remove")
     public Boolean getRemove() {
         return remove;
     }

@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration.entity;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import lombok.Setter;
 
 import static org.springframework.util.StringUtils.hasLength;
@@ -28,6 +30,7 @@ public class ExtendsClass {
     /*
      * The full class name that this entity extends. For example 'com.mycompany.MyClass'. This is taken into account only if the entity is a root entity.
      */
+    @XmlAttribute(name = "fullType")
     public String getFullType() {
         return fullType;
     }

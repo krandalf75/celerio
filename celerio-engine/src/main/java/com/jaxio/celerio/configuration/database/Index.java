@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration.database;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import com.google.common.base.Predicate;
 import com.google.common.base.Predicates;
 import lombok.Setter;
@@ -34,6 +36,7 @@ public class Index {
     /*
      * Column name
      */
+    @XmlAttribute(name = "columnName")
     public String getColumnName() {
         return columnName;
     }
@@ -41,6 +44,7 @@ public class Index {
     /*
      * Index name
      */
+    @XmlAttribute(name = "indexName")
     public String getIndexName() {
         return indexName;
     }
@@ -48,6 +52,7 @@ public class Index {
     /*
      * Can index values be non-unique
      */
+    @XmlAttribute(name = "nonUnique")
     public boolean isNonUnique() {
         return nonUnique;
     }

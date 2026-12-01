@@ -16,6 +16,11 @@
 
 package com.jaxio.celerio.configuration.entity;
 
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.bind.annotation.XmlElementWrapper;
+import javax.xml.bind.annotation.XmlElement;
+
 import com.jaxio.celerio.configuration.MetaAttribute;
 import lombok.AccessLevel;
 import lombok.Setter;
@@ -25,6 +30,7 @@ import java.util.List;
 import static org.springframework.util.StringUtils.hasLength;
 
 @Setter
+@XmlType(propOrder = {"labels", "cascades", "cacheConfig", "associationAction", "metaAttributes"})
 public class OneToManyConfig implements CascadeGetter, CacheConfigGetter, FetchTypeGetter, OrderByGetter, AssociationActionGetter, LabelGetter {
     @Setter(AccessLevel.NONE)
     private String associationVar;
@@ -42,6 +48,7 @@ public class OneToManyConfig implements CascadeGetter, CacheConfigGetter, FetchT
     /*
      * The variable name for the collection. It should be plural, for example: 'children'. Please configure also the elementVar as the singular of this var.
      */
+    @XmlAttribute(name = "var")
     public String getVar() {
         return associationVar;
     }
@@ -58,6 +65,7 @@ public class OneToManyConfig implements CascadeGetter, CacheConfigGetter, FetchT
      * The variable name for an element of the collection. For example, if the variable name for the collection is 'children', the elementVar should be child.
      * This elementVar will be used to generate convenient methods for the collection, such as an adder method addChild(YourType child).
      */
+    @XmlAttribute(name = "elementVar")
     public String getElementVar() {
         return elementVar;
     }
@@ -69,6 +77,7 @@ public class OneToManyConfig implements CascadeGetter, CacheConfigGetter, FetchT
     /*
      * The JPA orphanRemoval for this association.
      */
+    @XmlAttribute(name = "orphanRemoval")
     public Boolean getOrphanRemoval() {
         return orphanRemoval;
     }
@@ -76,6 +85,7 @@ public class OneToManyConfig implements CascadeGetter, CacheConfigGetter, FetchT
     /*
      * The JPA fetch type for this association. Use NONE if you do not want any fetchType to be set.
      */
+    @XmlAttribute(name = "fetch")
     public FetchType getFetch() {
         return fetch;
     }
@@ -84,6 +94,7 @@ public class OneToManyConfig implements CascadeGetter, CacheConfigGetter, FetchT
      * Specifies the ordering of the elements. If not null, the JPA <code>@OrderBy</code> annotation is used.
      * Example: orderBy="birthdate DESC" will generate <code>@OrderBy("birthdate DESC")</code>
      */
+    @XmlAttribute(name = "orderBy")
     public String getOrderBy() {
         return orderBy;
     }
@@ -92,12 +103,15 @@ public class OneToManyConfig implements CascadeGetter, CacheConfigGetter, FetchT
     /*
      * The order of appearance of this one to many in forms, from top to bottom or from left to right. It defaults to alphabetical order.
      */
+    @XmlAttribute(name = "displayOrder")
     public Integer getDisplayOrder() {
         return displayOrder;
     }
     /*
      * The labels for this association.
      */
+    @XmlElementWrapper(name = "labels")
+    @XmlElement(name = "label")
     public List<Label> getLabels() {
         return labels;
     }
@@ -105,6 +119,8 @@ public class OneToManyConfig implements CascadeGetter, CacheConfigGetter, FetchT
     /*
      * The list of JPA cascade types for the this association.
      */
+    @XmlElementWrapper(name = "cascades")
+    @XmlElement(name = "cascade")
     public List<Cascade> getCascades() {
         return cascades;
     }
@@ -135,6 +151,8 @@ public class OneToManyConfig implements CascadeGetter, CacheConfigGetter, FetchT
     /**
      * Meta attributes are free form key value pairs.
      */
+    @XmlElementWrapper(name = "metaAttributes")
+    @XmlElement(name = "metaAttribute")
     public List<MetaAttribute> getMetaAttributes() {
         return metaAttributes;
     }

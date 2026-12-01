@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration.entity;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import lombok.Setter;
 
 public class Cascade {
@@ -32,6 +34,7 @@ public class Cascade {
     /*
      * JPA cascade type. Use NONE if you do not want any CascadeType to be set.
      */
+    @XmlAttribute(name = "type")
     public CascadeType getType() {
         return type;
     }

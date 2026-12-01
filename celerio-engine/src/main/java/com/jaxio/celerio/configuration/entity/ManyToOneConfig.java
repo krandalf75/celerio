@@ -16,6 +16,11 @@
 
 package com.jaxio.celerio.configuration.entity;
 
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.bind.annotation.XmlElementWrapper;
+import javax.xml.bind.annotation.XmlElement;
+
 import com.jaxio.celerio.configuration.MetaAttribute;
 import lombok.AccessLevel;
 import lombok.Setter;
@@ -26,6 +31,7 @@ import static org.apache.commons.lang.StringUtils.isNotBlank;
 import static org.springframework.util.StringUtils.hasLength;
 
 @Setter
+@XmlType(propOrder = {"labels", "cascades", "cacheConfig", "associationAction", "metaAttributes"})
 public class ManyToOneConfig implements CascadeGetter, CacheConfigGetter, FetchTypeGetter, AssociationActionGetter, LabelGetter, TargetEntityNameGetter {
     @Setter(AccessLevel.NONE)
     private String associationVar;
@@ -40,6 +46,7 @@ public class ManyToOneConfig implements CascadeGetter, CacheConfigGetter, FetchT
     /*
      * The variable name for association. It should be singular, for example: 'parent'.
      */
+    @XmlAttribute(name = "var")
     public String getVar() {
         return associationVar;
     }
@@ -55,6 +62,7 @@ public class ManyToOneConfig implements CascadeGetter, CacheConfigGetter, FetchT
     /*
      * The JPA fetch type for this association. Use NONE if you do not want any fetchType to be set.
      */
+    @XmlAttribute(name = "fetch")
     public FetchType getFetch() {
         return fetch;
     }
@@ -62,6 +70,7 @@ public class ManyToOneConfig implements CascadeGetter, CacheConfigGetter, FetchT
     /*
      * If the target entity is part of a SINGLE_TABLE inheritance hierarchy, you must set name of the target entity as Celerio cannot guess it.
      */
+    @XmlAttribute(name = "targetEntityName")
     public String getTargetEntityName() {
         return targetEntityName;
     }
@@ -73,6 +82,8 @@ public class ManyToOneConfig implements CascadeGetter, CacheConfigGetter, FetchT
     /*
      * The labels for this association.
      */
+    @XmlElementWrapper(name = "labels")
+    @XmlElement(name = "label")
     public List<Label> getLabels() {
         return labels;
     }
@@ -80,6 +91,8 @@ public class ManyToOneConfig implements CascadeGetter, CacheConfigGetter, FetchT
     /*
      * The list of JPA cascade types for the this association.
      */
+    @XmlElementWrapper(name = "cascades")
+    @XmlElement(name = "cascade")
     public List<Cascade> getCascades() {
         return cascades;
     }
@@ -110,6 +123,8 @@ public class ManyToOneConfig implements CascadeGetter, CacheConfigGetter, FetchT
     /**
      * Meta attributes are free form key value pairs.
      */
+    @XmlElementWrapper(name = "metaAttributes")
+    @XmlElement(name = "metaAttribute")
     public List<MetaAttribute> getMetaAttributes() {
         return metaAttributes;
     }

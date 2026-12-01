@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration.convention;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import com.jaxio.celerio.convention.WellKnownFolder;
 import lombok.Setter;
 
@@ -33,6 +35,7 @@ public class WellKnownFolderOverride {
     /*
      * WellKnownFolder to override
      */
+    @XmlAttribute(name = "wellKnownFolder")
     public WellKnownFolder getWellKnownFolder() {
         return wellKnownFolder;
     }
@@ -40,6 +43,7 @@ public class WellKnownFolderOverride {
     /*
      * Override the folder for this WellKnownFolder
      */
+    @XmlAttribute(name = "folder")
     public String getFolder() {
         return folder;
     }
@@ -47,6 +51,7 @@ public class WellKnownFolderOverride {
     /*
      * Override the generated folder for this WellKnownFolder
      */
+    @XmlAttribute(name = "generatedFolder")
     public String getGeneratedFolder() {
         return generatedFolder;
     }

@@ -16,6 +16,11 @@
 
 package com.jaxio.celerio.configuration.entity;
 
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlElementWrapper;
+import javax.xml.bind.annotation.XmlType;
+
 import com.jaxio.celerio.configuration.MetaAttribute;
 import lombok.Getter;
 import lombok.Setter;
@@ -27,6 +32,7 @@ import static com.jaxio.celerio.configuration.Util.nonNull;
 
 @Setter
 @Getter
+@XmlType(propOrder = {"parameters"})
 public class GenericGenerator {
     public static final String HIBERNATE_GENERATOR_UUIDHEX = "uuid";
     public static final String HIBERNATE_GENERATOR_ASSIGNED = "assigned";
@@ -40,7 +46,25 @@ public class GenericGenerator {
         this.parameters = nonNull(parameters);
     }
 
+    @XmlElementWrapper(name = "parameters")
+    @XmlElement(name = "parameter")
+    public List<MetaAttribute> getParameters() {
+        return parameters;
+    }
+
     public boolean isStrategy(String check) {
         return check.equals(strategy);
     }
+
+    @XmlAttribute(name = "name")
+    public String getName() {
+        return name;
+    }
+
+
+    @XmlAttribute(name = "strategy")
+    public String getStrategy() {
+        return strategy;
+    }
+
 }

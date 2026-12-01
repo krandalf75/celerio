@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import com.jaxio.celerio.util.MappedType;
 import lombok.Setter;
 
@@ -33,6 +35,7 @@ public class NumberMapping {
     /*
      * The mapped type to use when both the column size and decimal digit value fall into the specified ranges.
      */
+    @XmlAttribute(name = "mappedType")
     public MappedType getMappedType() {
         return mappedType;
     }
@@ -40,6 +43,7 @@ public class NumberMapping {
     /*
      * The minimum (inclusive) column size to fall into this mapping range.
      */
+    @XmlAttribute(name = "columnSizeMin")
     public Integer getColumnSizeMin() {
         return columnSizeMin;
     }
@@ -47,6 +51,7 @@ public class NumberMapping {
     /*
      * The maximum (exclusive) column size to fall into this mapping range.
      */
+    @XmlAttribute(name = "columnSizeMax")
     public Integer getColumnSizeMax() {
         return columnSizeMax;
     }
@@ -54,6 +59,7 @@ public class NumberMapping {
     /*
      * The minimum (inclusive) column decimal digit value to fall into this mapping range.
      */
+    @XmlAttribute(name = "columnDecimalDigitsMin")
     public Integer getColumnDecimalDigitsMin() {
         return columnDecimalDigitsMin;
     }
@@ -61,6 +67,7 @@ public class NumberMapping {
     /*
      * The maximum (exclusive) column decimal digit value to fall into this mapping range.
      */
+    @XmlAttribute(name = "columnDecimalDigitsMax")
     public Integer getColumnDecimalDigitsMax() {
         return columnDecimalDigitsMax;
     }

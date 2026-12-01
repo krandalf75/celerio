@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration.convention;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import com.jaxio.celerio.convention.GeneratedPackage;
 import lombok.Setter;
 
@@ -33,6 +35,7 @@ public class GeneratedPackageOverride {
     /*
      * The GeneratedPackage to override
      */
+    @XmlAttribute(name = "generatedPackage")
     public GeneratedPackage getGeneratedPackage() {
         return generatedPackage;
     }
@@ -41,6 +44,7 @@ public class GeneratedPackageOverride {
      * Override the root package<br>
      * Example: com.yourcompany
      */
+    @XmlAttribute(name = "rootPackage")
     public String getRootPackage() {
         return rootPackage;
     }
@@ -49,6 +53,7 @@ public class GeneratedPackageOverride {
      * Override the sub package, if rootPackage is also specified they will be merged.<br>
      * Example: my.subpackage
      */
+    @XmlAttribute(name = "subPackage")
     public String getSubPackage() {
         return subPackage;
     }

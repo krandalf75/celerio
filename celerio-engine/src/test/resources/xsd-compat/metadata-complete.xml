@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<metadata xmlns="http://www.jaxio.com/schema/celerio">
+  <jdbcConnectivity driver="sample" driverGroupId="sample" driverArtifactId="sample" driverArtifactIdVersion="sample" hibernateDialect="sample" sqlDelimiter="sample" url="sample" user="sample" password="sample" schemaName="sample" oracleRetrieveRemarks="true" oracleRetrieveSynonyms="true" reverseIndexes="true" reverseOnlyUniqueIndexes="true" catalog="sample">
+    <tableNamePatterns>
+      <tableNamePattern>sample</tableNamePattern>
+    </tableNamePatterns>
+    <tableTypes>
+      <tableType>TABLE</tableType>
+    </tableTypes>
+  </jdbcConnectivity>
+  <databaseInfo databaseMajorVersion="1" databaseMinorVersion="1" databaseProductName="sample" databaseProductVersion="sample" driverMajorVersion="1" driverMinorVersion="1" driverName="sample" driverVersion="sample" extraInfo="sample" />
+  <tables>
+    <table name="sample" type="TABLE" remarks="sample">
+      <columns>
+        <column name="sample" columnDef="sample" decimalDigits="1" autoIncrement="true" nullable="true" ordinalPosition="1" remarks="sample" size="1" type="ARRAY">
+          <enumValues>
+            <enumValue>sample</enumValue>
+          </enumValues>
+          <metaAttributes>
+            <metaAttribute name="sample" value="sample" />
+          </metaAttributes>
+        </column>
+      </columns>
+      <indexes>
+        <indexe columnName="sample" indexName="sample" nonUnique="true" />
+      </indexes>
+      <importedKeys>
+        <importedKey fkColumnName="sample" fkName="sample" pkColumnName="sample" pkTableName="sample" />
+      </importedKeys>
+      <primaryKeys>
+        <primaryKey>sample</primaryKey>
+      </primaryKeys>
+    </table>
+  </tables>
+</metadata>

@@ -26,6 +26,7 @@ import javax.xml.bind.annotation.XmlAttribute;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlElementWrapper;
 import javax.xml.bind.annotation.XmlTransient;
+import javax.xml.bind.annotation.XmlType;
 
 import java.util.Collection;
 import java.util.List;
@@ -41,6 +42,7 @@ import static org.springframework.util.StringUtils.hasLength;
  * Describes all the metadata for a given table
  */
 @Slf4j
+@XmlType(propOrder = {"columns", "indexes", "importedKeys", "primaryKeys"})
 public class Table {
 
     // columns
@@ -72,6 +74,16 @@ public class Table {
     @Getter
     @Setter
     protected String catalog;
+
+    @XmlTransient
+    public String getSchemaName() {
+        return schemaName;
+    }
+
+    @XmlTransient
+    public String getCatalog() {
+        return catalog;
+    }
 
     @XmlTransient
     public Map<String, Column> getColumnsByName() {

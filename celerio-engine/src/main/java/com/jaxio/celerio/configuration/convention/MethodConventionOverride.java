@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration.convention;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import com.jaxio.celerio.convention.MethodConvention;
 import lombok.Setter;
 
@@ -34,6 +36,7 @@ public class MethodConventionOverride {
      * Method type to override<br>
      * Example: GET_LOCALIZED
      */
+    @XmlAttribute(name = "methodConvention")
     public MethodConvention getMethodConvention() {
         return methodConvention;
     }
@@ -42,6 +45,7 @@ public class MethodConventionOverride {
      * Override the prefix for this methodConvention<br>
      * Example: get
      */
+    @XmlAttribute(name = "prefix")
     public String getPrefix() {
         return prefix;
     }
@@ -50,6 +54,7 @@ public class MethodConventionOverride {
      * Override the suffix for this methodConvention<br>
      * Example: Localized
      */
+    @XmlAttribute(name = "suffix")
     public String getSuffix() {
         return suffix;
     }

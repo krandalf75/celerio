@@ -24,6 +24,7 @@ import repackaged.org.hibernate.search.annotations.TermVector;
 
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlAttribute;
 
 import static org.springframework.util.StringUtils.hasLength;
 
@@ -33,13 +34,21 @@ import static org.springframework.util.StringUtils.hasLength;
 @Data
 @XmlAccessorType(XmlAccessType.FIELD)
 public class IndexedField {
+    @XmlAttribute(name = "name")
     public String name;
+    @XmlAttribute(name = "store")
     public Store store;
+    @XmlAttribute(name = "index")
     public Boolean index;
+    @XmlAttribute(name = "analyze")
     public Analyze analyze;
+    @XmlAttribute(name = "analyzer")
     public String analyzer;
+    @XmlAttribute(name = "norms")
     public Norms norms;
+    @XmlAttribute(name = "termVector")
     public TermVector termVector;
+    @XmlAttribute(name = "bridgeImpl")
     public String bridgeImpl;
 
     /*

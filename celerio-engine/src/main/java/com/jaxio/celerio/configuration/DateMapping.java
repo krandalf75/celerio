@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import com.jaxio.celerio.configuration.database.JdbcType;
 import com.jaxio.celerio.util.MappedType;
 import lombok.Setter;
@@ -32,6 +34,7 @@ public class DateMapping {
     /*
      * The mapped type to use when both the jdbcType and the columnNamePattern matches what is expected.
      */
+    @XmlAttribute(name = "mappedType")
     public MappedType getMappedType() {
         return mappedType;
     }
@@ -40,6 +43,7 @@ public class DateMapping {
      * Only column with this JdbcType are concerned by this mapping. Accepted JdbcType are DATE, TIME, TIMESTAMP. When set to null, we assume the column
      * JdbcType may be DATE, TIME, or TIMESTAMP.
      */
+    @XmlAttribute(name = "columnJdbcType")
     public JdbcType getColumnJdbcType() {
         return columnJdbcType;
     }
@@ -47,6 +51,7 @@ public class DateMapping {
     /*
      * An optional regular expression to restrict the mapping by column name. The matching is case insensitive.
      */
+    @XmlAttribute(name = "columnNameRegExp")
     public String getColumnNameRegExp() {
         return columnNameRegExp;
     }

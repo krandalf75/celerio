@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration.entity;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import lombok.Setter;
 import org.springframework.util.StringUtils;
 
@@ -27,6 +29,7 @@ public class CustomAnnotation {
     /*
      * The full qualified custom annotation to apply to this property. For example: @com.mycompany.MyAnnotation(debug = true)
      */
+    @XmlAttribute(name = "annotation")
     public String getAnnotation() {
         return annotation;
     }

@@ -1,0 +1,317 @@
+<?xml version='1.0' encoding='utf-8'?>
+<celerio xmlns="http://www.jaxio.com/schema/celerio">
+  <includes>
+    <include filename="sample" />
+  </includes>
+  <configuration associationDirection="UNIDIRECTIONAL" applicationName="sample" rootPackage="sample">
+    <celerioTemplateContext>
+      <properties>
+        <property name="sample" value="sample" />
+      </properties>
+      <entityContextProperties>
+        <entityContextProperty property="sample" rootPackage="sample" subPackage="sample" prefix="sample" suffix="sample" />
+      </entityContextProperties>
+    </celerioTemplateContext>
+    <packs>
+      <pack name="sample" path="sample" enable="true" order="1">
+        <properties>
+          <property name="sample" value="sample" />
+        </properties>
+        <filenames>
+          <filename pattern="sample" include="true" />
+        </filenames>
+        <templates>
+          <template pattern="sample" include="true" />
+        </templates>
+      </pack>
+    </packs>
+    <modules>
+      <module>SPRING_3</module>
+    </modules>
+    <customModules>
+      <customModule>sample</customModule>
+    </customModules>
+    <filenames>
+      <filename pattern="sample" include="true" />
+    </filenames>
+    <templates>
+      <template pattern="sample" include="true" />
+    </templates>
+    <tables>
+      <table pattern="sample" include="true" />
+    </tables>
+    <sequences>
+      <sequence tableNamePattern="sample" sequenceName="sample" catalog="sample" schema="sample" initialValue="1" allocationSize="1" />
+    </sequences>
+    <numberMappings>
+      <numberMapping mappedType="M_ARRAY" columnSizeMin="1" columnSizeMax="1" columnDecimalDigitsMin="1" columnDecimalDigitsMax="1" />
+    </numberMappings>
+    <dateMappings>
+      <dateMapping mappedType="M_ARRAY" columnJdbcType="ARRAY" columnNameRegExp="sample" />
+    </dateMappings>
+    <defaultEntityCacheConfig usage="NONE" include="sample" region="sample" />
+    <defaultManyToOneConfig var="sample" fetch="NONE" targetEntityName="sample">
+      <labels>
+        <label lang="sample" value="sample" />
+      </labels>
+      <cascades>
+        <cascade type="NONE" />
+      </cascades>
+      <cacheConfig usage="NONE" include="sample" region="sample" />
+      <associationAction create="true" edit="true" view="true" select="true" autoComplete="true" remove="true" />
+      <metaAttributes>
+        <metaAttribute name="sample" value="sample" />
+      </metaAttributes>
+    </defaultManyToOneConfig>
+    <defaultOneToManyConfig var="sample" elementVar="sample" orphanRemoval="true" fetch="NONE" orderBy="sample" displayOrder="1">
+      <labels>
+        <label lang="sample" value="sample" />
+      </labels>
+      <cascades>
+        <cascade type="NONE" />
+      </cascades>
+      <cacheConfig usage="NONE" include="sample" region="sample" />
+      <associationAction create="true" edit="true" view="true" select="true" autoComplete="true" remove="true" />
+      <metaAttributes>
+        <metaAttribute name="sample" value="sample" />
+      </metaAttributes>
+    </defaultOneToManyConfig>
+    <defaultOneToOneConfig var="sample" orphanRemoval="true" fetch="NONE" targetEntityName="sample">
+      <labels>
+        <label lang="sample" value="sample" />
+      </labels>
+      <cascades>
+        <cascade type="NONE" />
+      </cascades>
+      <cacheConfig usage="NONE" include="sample" region="sample" />
+      <associationAction create="true" edit="true" view="true" select="true" autoComplete="true" remove="true" />
+      <metaAttributes>
+        <metaAttribute name="sample" value="sample" />
+      </metaAttributes>
+    </defaultOneToOneConfig>
+    <defaultInverseOneToOneConfig var="sample" orphanRemoval="true" fetch="NONE" targetEntityName="sample">
+      <labels>
+        <label lang="sample" value="sample" />
+      </labels>
+      <cascades>
+        <cascade type="NONE" />
+      </cascades>
+      <cacheConfig usage="NONE" include="sample" region="sample" />
+      <associationAction create="true" edit="true" view="true" select="true" autoComplete="true" remove="true" />
+      <metaAttributes>
+        <metaAttribute name="sample" value="sample" />
+      </metaAttributes>
+    </defaultInverseOneToOneConfig>
+    <defaultManyToManyConfig var="sample" elementVar="sample" fetch="NONE" orderBy="sample" displayOrder="1" targetEntityName="sample">
+      <labels>
+        <label lang="sample" value="sample" />
+      </labels>
+      <cascades>
+        <cascade type="NONE" />
+      </cascades>
+      <cacheConfig usage="NONE" include="sample" region="sample" />
+      <associationAction create="true" edit="true" view="true" select="true" autoComplete="true" remove="true" />
+      <metaAttributes>
+        <metaAttribute name="sample" value="sample" />
+      </metaAttributes>
+    </defaultManyToManyConfig>
+    <defaultInverseManyToManyConfig var="sample" elementVar="sample" fetch="NONE" orderBy="sample" displayOrder="1" targetEntityName="sample">
+      <labels>
+        <label lang="sample" value="sample" />
+      </labels>
+      <cascades>
+        <cascade type="NONE" />
+      </cascades>
+      <cacheConfig usage="NONE" include="sample" region="sample" />
+      <associationAction create="true" edit="true" view="true" select="true" autoComplete="true" remove="true" />
+      <metaAttributes>
+        <metaAttribute name="sample" value="sample" />
+      </metaAttributes>
+    </defaultInverseManyToManyConfig>
+    <conventions collectionType="ArrayList" renamePkToIdentifiableProperty="TRUE" identifiableProperty="sample" entitySubPackagePreprended="TRUE">
+      <eclipseFormatter formatterChoice="USE_FORMATTER_FILE" formatterFile="sample" />
+      <xmlFormatter enableXmlFormatter="true" maximumLineWidth="1" indent="1" />
+      <classTypes>
+        <classType classType="model" prefix="sample" suffix="sample" generatedPackage="Audit" />
+      </classTypes>
+      <generatedPackages>
+        <generatedPackage generatedPackage="Audit" rootPackage="sample" subPackage="sample" />
+      </generatedPackages>
+      <methodConventions>
+        <methodConvention methodConvention="GET" prefix="sample" suffix="sample" />
+      </methodConventions>
+      <wellKnownFolders>
+        <wellKnownFolder wellKnownFolder="JAVA" folder="sample" generatedFolder="sample" />
+      </wellKnownFolders>
+      <tableRenamers>
+        <tableRenamer regexp="sample" replace="sample" />
+      </tableRenamers>
+      <columnRenamers>
+        <columnRenamer regexp="sample" replace="sample" />
+      </columnRenamers>
+    </conventions>
+    <metaAttributes>
+      <metaAttribute name="sample" value="sample" />
+    </metaAttributes>
+    <generation modelBasePrefix="sample" useMavenCelerioPlugin="true" version="sample" />
+    <headerComment include="true" showTemplateName="true">
+      <lines>
+        <line>sample</line>
+      </lines>
+    </headerComment>
+    <restriction>
+      <classTypes>
+        <classType>model</classType>
+      </classTypes>
+      <wellKnownFolders>
+        <wellKnownFolder>JAVA</wellKnownFolder>
+      </wellKnownFolders>
+      <generatedPackages>
+        <generatedPackage>Audit</generatedPackage>
+      </generatedPackages>
+    </restriction>
+  </configuration>
+  <entityConfigs>
+    <entityConfig skip="true" entityName="sample" sequenceName="sample" tableName="sample" indexed="true" middleTable="true" comment="sample" rootPackage="sample" subPackage="sample" label="sample" associationDirection="UNIDIRECTIONAL" collectionType="ArrayList">
+      <cacheConfig usage="NONE" include="sample" region="sample" />
+      <usages>
+        <usage>sample</usage>
+      </usages>
+      <labels>
+        <label lang="sample" value="sample" />
+      </labels>
+      <inheritance discriminatorColumn="sample" discriminatorValue="sample" parentEntityName="sample" strategy="SINGLE_TABLE" />
+      <extendsClass fullType="sample" />
+      <implementsInterfaces>
+        <implementsInterface fullType="sample" />
+      </implementsInterfaces>
+      <metaAttributes>
+        <metaAttribute name="sample" value="sample" />
+      </metaAttributes>
+      <columnConfigs>
+        <columnConfig sharedEnumName="sample" label="sample" ignore="true" type="ARRAY" mappedType="M_ARRAY" lazy="true" fieldName="sample" tableName="sample" columnName="sample" size="1" min="1" max="1" ordinalPosition="1" displayOrder="1" formFieldOrder="1" searchFieldOrder="1" searchResultOrder="1" typeConverter="sample" businessKey="true" asTransient="true" comment="sample" decimalDigits="1" defaultValue="sample" messageKey="true" html="true" inverse="true" associationDirection="UNIDIRECTIONAL" enableOneToVirtualOne="true" autoIncrement="true" nullable="true" formField="true" searchField="true" searchResult="true" selectLabel="true" unique="true" visible="true" version="true" targetTableName="sample" targetColumnName="sample" password="true">
+          <labels>
+            <label lang="sample" value="sample" />
+          </labels>
+          <usages>
+            <usage>sample</usage>
+          </usages>
+          <enumConfig name="sample" rootPackage="sample" subPackage="sample" type="ORDINAL" userType="sample">
+            <enumValues>
+              <enumValue name="sample" value="sample" label="sample">
+                <comments>
+                  <comment>sample</comment>
+                </comments>
+                <labels>
+                  <label lang="sample" value="sample" />
+                </labels>
+              </enumValue>
+            </enumValues>
+            <comments>
+              <comment>sample</comment>
+            </comments>
+          </enumConfig>
+          <safeHtml whitelistType="NONE" />
+          <generatedValue generator="sample" strategy="TABLE" />
+          <genericGenerator name="sample" strategy="sample">
+            <parameters>
+              <parameter name="sample" value="sample" />
+            </parameters>
+          </genericGenerator>
+          <indexedField bridgeImpl="sample" name="sample" store="NO" index="true" analyze="YES" analyzer="sample" norms="YES" termVector="YES" />
+          <customAnnotations>
+            <customAnnotation annotation="sample" />
+          </customAnnotations>
+          <metaAttributes>
+            <metaAttribute name="sample" value="sample" />
+          </metaAttributes>
+          <manyToOneConfig var="sample" fetch="NONE" targetEntityName="sample">
+            <labels>
+              <label lang="sample" value="sample" />
+            </labels>
+            <cascades>
+              <cascade type="NONE" />
+            </cascades>
+            <cacheConfig usage="NONE" include="sample" region="sample" />
+            <associationAction create="true" edit="true" view="true" select="true" autoComplete="true" remove="true" />
+            <metaAttributes>
+              <metaAttribute name="sample" value="sample" />
+            </metaAttributes>
+          </manyToOneConfig>
+          <oneToManyConfig var="sample" elementVar="sample" orphanRemoval="true" fetch="NONE" orderBy="sample" displayOrder="1">
+            <labels>
+              <label lang="sample" value="sample" />
+            </labels>
+            <cascades>
+              <cascade type="NONE" />
+            </cascades>
+            <cacheConfig usage="NONE" include="sample" region="sample" />
+            <associationAction create="true" edit="true" view="true" select="true" autoComplete="true" remove="true" />
+            <metaAttributes>
+              <metaAttribute name="sample" value="sample" />
+            </metaAttributes>
+          </oneToManyConfig>
+          <oneToOneConfig var="sample" orphanRemoval="true" fetch="NONE" targetEntityName="sample">
+            <labels>
+              <label lang="sample" value="sample" />
+            </labels>
+            <cascades>
+              <cascade type="NONE" />
+            </cascades>
+            <cacheConfig usage="NONE" include="sample" region="sample" />
+            <associationAction create="true" edit="true" view="true" select="true" autoComplete="true" remove="true" />
+            <metaAttributes>
+              <metaAttribute name="sample" value="sample" />
+            </metaAttributes>
+          </oneToOneConfig>
+          <inverseOneToOneConfig var="sample" orphanRemoval="true" fetch="NONE" targetEntityName="sample">
+            <labels>
+              <label lang="sample" value="sample" />
+            </labels>
+            <cascades>
+              <cascade type="NONE" />
+            </cascades>
+            <cacheConfig usage="NONE" include="sample" region="sample" />
+            <associationAction create="true" edit="true" view="true" select="true" autoComplete="true" remove="true" />
+            <metaAttributes>
+              <metaAttribute name="sample" value="sample" />
+            </metaAttributes>
+          </inverseOneToOneConfig>
+          <manyToManyConfig var="sample" elementVar="sample" fetch="NONE" orderBy="sample" displayOrder="1" targetEntityName="sample">
+            <labels>
+              <label lang="sample" value="sample" />
+            </labels>
+            <cascades>
+              <cascade type="NONE" />
+            </cascades>
+            <cacheConfig usage="NONE" include="sample" region="sample" />
+            <associationAction create="true" edit="true" view="true" select="true" autoComplete="true" remove="true" />
+            <metaAttributes>
+              <metaAttribute name="sample" value="sample" />
+            </metaAttributes>
+          </manyToManyConfig>
+        </columnConfig>
+      </columnConfigs>
+      <customAnnotations>
+        <customAnnotation annotation="sample" />
+      </customAnnotations>
+    </entityConfig>
+  </entityConfigs>
+  <sharedEnumConfigs>
+    <sharedEnumConfig name="sample" rootPackage="sample" subPackage="sample" type="ORDINAL" userType="sample">
+      <enumValues>
+        <enumValue name="sample" value="sample" label="sample">
+          <comments>
+            <comment>sample</comment>
+          </comments>
+          <labels>
+            <label lang="sample" value="sample" />
+          </labels>
+        </enumValue>
+      </enumValues>
+      <comments>
+        <comment>sample</comment>
+      </comments>
+    </sharedEnumConfig>
+  </sharedEnumConfigs>
+</celerio>

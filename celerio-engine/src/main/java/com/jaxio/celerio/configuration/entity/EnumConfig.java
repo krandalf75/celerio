@@ -16,6 +16,11 @@
 
 package com.jaxio.celerio.configuration.entity;
 
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.bind.annotation.XmlElementWrapper;
+import javax.xml.bind.annotation.XmlElement;
+
 import com.jaxio.celerio.configuration.Util;
 import lombok.Setter;
 
@@ -30,6 +35,7 @@ import static org.springframework.util.StringUtils.hasLength;
  * Entry point to configure an enum generation.
  */
 @Setter
+@XmlType(propOrder = {"enumValues", "comments"})
 public class EnumConfig {
     private String name;
     private String rootPackage;
@@ -43,6 +49,7 @@ public class EnumConfig {
      * Set the name of the generated enum.<br>
      * Example: name="CreditCardEnum"
      */
+    @XmlAttribute(name = "name")
     public String getName() {
         return name;
     }
@@ -55,6 +62,7 @@ public class EnumConfig {
      * Allows you to override the default root package.<br>
      * Example: com.yourcompany
      */
+    @XmlAttribute(name = "rootPackage")
     public String getRootPackage() {
         return rootPackage;
     }
@@ -67,6 +75,7 @@ public class EnumConfig {
      * When you define a sub-package, the resulting enum's package becomes <code>rootPackage.domain.subPackage</code> instead of <code>rootPackage.domain</code>.
      * Same applies for other enum related classes. There is no sub-package by default.
      */
+    @XmlAttribute(name = "subPackage")
     public String getSubPackage() {
         return subPackage;
     }
@@ -78,6 +87,7 @@ public class EnumConfig {
     /*
      * The JPA enum type. The CUSTOM type (not a JPA type) allows you to do advanced enum mapping with Jadira or a custom user type.
      */
+    @XmlAttribute(name = "type")
     public EnumType getType() {
         return type;
     }
@@ -89,6 +99,8 @@ public class EnumConfig {
     /*
      * Specify the enum constants.
      */
+    @XmlElementWrapper(name = "enumValues")
+    @XmlElement(name = "enumValue")
     public List<EnumValue> getEnumValues() {
         return enumValues;
     }
@@ -112,6 +124,8 @@ public class EnumConfig {
     /*
      * Set comments for this enumeration.
      */
+    @XmlElementWrapper(name = "comments")
+    @XmlElement(name = "comment")
     public List<String> getComments() {
         return comments;
     }
@@ -128,6 +142,7 @@ public class EnumConfig {
      * Specify the user type implementation to use to be given to hibernate <br>
      * Example: name="com.yourcompany.hibernate.support.CustomDateUserType"
      */
+    @XmlAttribute(name = "userType")
     public String getUserType() {
         return userType;
     }

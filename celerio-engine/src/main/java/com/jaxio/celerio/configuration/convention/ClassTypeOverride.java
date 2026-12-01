@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration.convention;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import com.jaxio.celerio.convention.ClassType;
 import com.jaxio.celerio.convention.GeneratedPackage;
 import lombok.Setter;
@@ -36,6 +38,7 @@ public class ClassTypeOverride {
     /*
      * The ClassType to override
      */
+    @XmlAttribute(name = "classType")
     public ClassType getClassType() {
         return classType;
     }
@@ -43,6 +46,7 @@ public class ClassTypeOverride {
     /*
      * Override the prefix for this ClassType
      */
+    @XmlAttribute(name = "prefix")
     public String getPrefix() {
         return prefix;
     }
@@ -50,6 +54,7 @@ public class ClassTypeOverride {
     /*
      * Override the suffix for this ClassType
      */
+    @XmlAttribute(name = "suffix")
     public String getSuffix() {
         return suffix;
     }
@@ -57,6 +62,7 @@ public class ClassTypeOverride {
     /*
      * Override the GeneratedPackage for this ClassType
      */
+    @XmlAttribute(name = "generatedPackage")
     public GeneratedPackage getGeneratedPackage() {
         return generatedPackage;
     }

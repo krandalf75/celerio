@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration.entity;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import lombok.Data;
 import repackaged.org.hibernate.validator.constraints.SafeHtml.WhiteListType;
 
@@ -24,5 +26,10 @@ import repackaged.org.hibernate.validator.constraints.SafeHtml.WhiteListType;
  */
 @Data
 public class SafeHtml {
-    WhiteListType whitelistType;
+    WhiteListType whitelistType;    @XmlAttribute(name = "whitelistType")
+    public WhiteListType getWhitelistType() {
+        return whitelistType;
+    }
+
+
 }

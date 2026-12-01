@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration.entity;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.util.StringUtils;
@@ -50,5 +52,25 @@ public class Inheritance {
 
     public boolean is(InheritanceType strategy) {
         return this.strategy == strategy;
+    }    @XmlAttribute(name = "strategy")
+    public InheritanceType getStrategy() {
+        return strategy;
     }
+
+    @XmlAttribute(name = "parentEntityName")
+    public String getParentEntityName() {
+        return parentEntityName;
+    }
+
+    @XmlAttribute(name = "discriminatorValue")
+    public String getDiscriminatorValue() {
+        return discriminatorValue;
+    }
+
+    @XmlAttribute(name = "discriminatorColumn")
+    public String getDiscriminatorColumn() {
+        return discriminatorColumn;
+    }
+
+
 }

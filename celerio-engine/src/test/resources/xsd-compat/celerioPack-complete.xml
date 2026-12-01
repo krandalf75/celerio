@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<celerioPack xmlns="http://www.jaxio.com/schema/celerio">
+  <packName value="sample" />
+  <packDescription value="sample" />
+  <packDescription2 value="sample" />
+  <packCommand value="sample" />
+  <packCommandHelp value="sample" />
+  <projectLink value="sample" />
+  <celerioTemplateContext>
+    <properties>
+      <property name="sample" value="sample" />
+    </properties>
+    <entityContextProperties>
+      <entityContextProperty property="sample" rootPackage="sample" subPackage="sample" prefix="sample" suffix="sample" />
+    </entityContextProperties>
+  </celerioTemplateContext>
+</celerioPack>

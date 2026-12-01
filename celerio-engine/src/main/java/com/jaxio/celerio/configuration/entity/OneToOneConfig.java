@@ -16,6 +16,11 @@
 
 package com.jaxio.celerio.configuration.entity;
 
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.bind.annotation.XmlElementWrapper;
+import javax.xml.bind.annotation.XmlElement;
+
 import com.jaxio.celerio.configuration.MetaAttribute;
 import lombok.AccessLevel;
 import lombok.Setter;
@@ -26,6 +31,7 @@ import static org.apache.commons.lang.StringUtils.isNotBlank;
 import static org.springframework.util.StringUtils.hasLength;
 
 @Setter
+@XmlType(propOrder = {"labels", "cascades", "cacheConfig", "associationAction", "metaAttributes"})
 public class OneToOneConfig implements CascadeGetter, CacheConfigGetter, FetchTypeGetter, AssociationActionGetter, LabelGetter, TargetEntityNameGetter {
     @Setter(AccessLevel.NONE)
     private String associationVar;
@@ -41,6 +47,7 @@ public class OneToOneConfig implements CascadeGetter, CacheConfigGetter, FetchTy
     /*
      * The variable name for association. It should be singular, for example: 'parent'.
      */
+    @XmlAttribute(name = "var")
     public String getVar() {
         return associationVar;
     }
@@ -56,6 +63,7 @@ public class OneToOneConfig implements CascadeGetter, CacheConfigGetter, FetchTy
     /*
      * The JPA orphanRemoval for this association.
      */
+    @XmlAttribute(name = "orphanRemoval")
     public Boolean getOrphanRemoval() {
         return orphanRemoval;
     }
@@ -63,6 +71,7 @@ public class OneToOneConfig implements CascadeGetter, CacheConfigGetter, FetchTy
     /*
      * The JPA fetch type for this association. Use NONE if you do not want any fetchType to be set.
      */
+    @XmlAttribute(name = "fetch")
     public FetchType getFetch() {
         return fetch;
     }
@@ -70,6 +79,7 @@ public class OneToOneConfig implements CascadeGetter, CacheConfigGetter, FetchTy
     /*
      * If the target entity is part of a SINGLE_TABLE inheritance hierarchy, you must set name of the target entity as Celerio cannot guess it.
      */
+    @XmlAttribute(name = "targetEntityName")
     public String getTargetEntityName() {
         return targetEntityName;
     }
@@ -81,6 +91,8 @@ public class OneToOneConfig implements CascadeGetter, CacheConfigGetter, FetchTy
     /*
      * The labels for this association.
      */
+    @XmlElementWrapper(name = "labels")
+    @XmlElement(name = "label")
     public List<Label> getLabels() {
         return labels;
     }
@@ -88,6 +100,8 @@ public class OneToOneConfig implements CascadeGetter, CacheConfigGetter, FetchTy
     /*
      * The list of JPA cascade types for the this association.
      */
+    @XmlElementWrapper(name = "cascades")
+    @XmlElement(name = "cascade")
     public List<Cascade> getCascades() {
         return cascades;
     }
@@ -118,6 +132,8 @@ public class OneToOneConfig implements CascadeGetter, CacheConfigGetter, FetchTy
     /**
      * Meta attributes are free form key value pairs.
      */
+    @XmlElementWrapper(name = "metaAttributes")
+    @XmlElement(name = "metaAttribute")
     public List<MetaAttribute> getMetaAttributes() {
         return metaAttributes;
     }

@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import lombok.Data;
 
 @Data
@@ -24,6 +26,7 @@ public class Generation {
     private boolean useMavenCelerioPlugin = true;
     private String version;
 
+    @XmlAttribute(name = "modelBasePrefix")
     public String getModelBasePrefix() {
         return modelBasePrefix;
     }
@@ -36,7 +39,13 @@ public class Generation {
         this.useMavenCelerioPlugin = useMavenCelerioPlugin;
     }
 
+    @XmlAttribute(name = "useMavenCelerioPlugin")
     public boolean isUseMavenCelerioPlugin() {
         return useMavenCelerioPlugin;
+    }    @XmlAttribute(name = "version")
+    public String getVersion() {
+        return version;
     }
+
+
 }

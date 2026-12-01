@@ -16,6 +16,11 @@
 
 package com.jaxio.celerio.configuration.convention;
 
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.bind.annotation.XmlElementWrapper;
+import javax.xml.bind.annotation.XmlElement;
+
 import com.jaxio.celerio.configuration.EclipseFormatter;
 import com.jaxio.celerio.configuration.TrueFalse;
 import lombok.Setter;
@@ -28,6 +33,7 @@ import static com.jaxio.celerio.configuration.Util.*;
 /*
  * Change the default Celerio conventions to your own needs.
  */
+@XmlType(propOrder = {"eclipseFormatter", "xmlFormatter", "classTypes", "generatedPackages", "methodConventions", "wellKnownFolders", "tableRenamers", "columnRenamers"})
 public class Conventions {
     private TrueFalse renamePkToIdentifiableProperty = TrueFalse.TRUE;
     private String identifiableProperty = "id";
@@ -46,6 +52,7 @@ public class Conventions {
     /*
      * You can override the default collection type for this entity
      */
+    @XmlAttribute(name = "collectionType")
     public CollectionType getCollectionType() {
         return firstNonNull(collectionType, CollectionType.ArrayList);
     }
@@ -53,6 +60,7 @@ public class Conventions {
     /**
      * Whether to rename the pk property to the common identifiableProperty. Defaults to TRUE.
      */
+    @XmlAttribute(name = "renamePkToIdentifiableProperty")
     public TrueFalse getRenamePkToIdentifiableProperty() {
         return renamePkToIdentifiableProperty;
     }
@@ -65,6 +73,7 @@ public class Conventions {
      * The property name used in the Identifiable interface. Defaults to 'id'. If all your primary key are mapped to the same property name, you should change
      * the identifiable property here to limit redundancy.
      */
+    @XmlAttribute(name = "identifiableProperty")
     public String getIdentifiableProperty() {
         return identifiableProperty;
     }
@@ -98,6 +107,8 @@ public class Conventions {
     /*
      * Override the conventions for classes
      */
+    @XmlElementWrapper(name = "classTypes")
+    @XmlElement(name = "classType")
     public List<ClassTypeOverride> getClassTypes() {
         return classTypes;
     }
@@ -109,6 +120,8 @@ public class Conventions {
     /*
      * Override the conventions for packages
      */
+    @XmlElementWrapper(name = "generatedPackages")
+    @XmlElement(name = "generatedPackage")
     public List<GeneratedPackageOverride> getGeneratedPackages() {
         return generatedPackages;
     }
@@ -120,6 +133,8 @@ public class Conventions {
     /*
      * Override the conventions for methods
      */
+    @XmlElementWrapper(name = "methodConventions")
+    @XmlElement(name = "methodConvention")
     public List<MethodConventionOverride> getMethodConventions() {
         return methodConventions;
     }
@@ -131,6 +146,8 @@ public class Conventions {
     /*
      * Override the conventions for folders
      */
+    @XmlElementWrapper(name = "wellKnownFolders")
+    @XmlElement(name = "wellKnownFolder")
     public List<WellKnownFolderOverride> getWellKnownFolders() {
         return wellKnownFolders;
     }
@@ -148,6 +165,7 @@ public class Conventions {
      * example given the entity 'MyEntity' with subpackage 'mysubpackage', and the generated package ManagerImpl with subpackage 'impl' then the packageName of
      * all classes for MyEntity constructed using ManagerImpl will have the subpackage 'impl.mysubpackage'
      */
+    @XmlAttribute(name = "entitySubPackagePreprended")
     public TrueFalse getEntitySubPackagePreprended() {
         return entitySubPackagePreprended;
     }
@@ -159,6 +177,8 @@ public class Conventions {
     /*
      * Add renamers for tables
      */
+    @XmlElementWrapper(name = "tableRenamers")
+    @XmlElement(name = "tableRenamer")
     public List<Renamer> getTableRenamers() {
         return tableRenamers;
     }
@@ -170,6 +190,8 @@ public class Conventions {
     /*
      * Add renamers for columns
      */
+    @XmlElementWrapper(name = "columnRenamers")
+    @XmlElement(name = "columnRenamer")
     public List<Renamer> getColumnRenamers() {
         return columnRenamers;
     }

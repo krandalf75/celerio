@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration.entity;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import lombok.Setter;
 
 import static org.springframework.util.StringUtils.hasLength;
@@ -28,6 +30,7 @@ public class ImplementsInterface {
     /*
      * The full interface name that this entity implements. For example 'com.mycompany.MyInterface'
      */
+    @XmlAttribute(name = "fullType")
     public String getFullType() {
         return fullType;
     }

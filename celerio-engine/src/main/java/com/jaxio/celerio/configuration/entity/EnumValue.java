@@ -16,6 +16,11 @@
 
 package com.jaxio.celerio.configuration.entity;
 
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.bind.annotation.XmlElementWrapper;
+import javax.xml.bind.annotation.XmlElement;
+
 import com.jaxio.celerio.configuration.Util;
 import com.jaxio.celerio.util.Labels;
 import lombok.Setter;
@@ -30,6 +35,7 @@ import static com.jaxio.celerio.util.FallBackUtil.fallBack;
 import static com.jaxio.celerio.util.MiscUtil.toReadableLabel;
 
 @Setter
+@XmlType(propOrder = {"comments", "labels"})
 public class EnumValue {
     private String name;
     private String value;
@@ -53,6 +59,7 @@ public class EnumValue {
     /*
      * The enum constant that defines an instance of the enum type. Example: For a Civility enum, this could be MISS or MISTER.
      */
+    @XmlAttribute(name = "name")
     public String getName() {
         return name;
     }
@@ -65,6 +72,7 @@ public class EnumValue {
      * The value really stored in the database. Only applies if the enumConfig's type is CUSTOM. Note that the mapping leverages Jadira as it is not supported
      * natively by JPA.
      */
+    @XmlAttribute(name = "value")
     public String getValue() {
         return value;
     }
@@ -76,6 +84,7 @@ public class EnumValue {
     /*
      * The base label for this enum value. You may either set it here or in a nested labels/label.
      */
+    @XmlAttribute(name = "label")
     public String getLabel() {
         return label;
     }
@@ -83,6 +92,8 @@ public class EnumValue {
     /*
      * Set comments for this enum value.
      */
+    @XmlElementWrapper(name = "comments")
+    @XmlElement(name = "comment")
     public List<String> getComments() {
         return comments;
     }
@@ -102,6 +113,8 @@ public class EnumValue {
     /*
      * The labels for this enum value. They appear in the enum properties file located under 'src/main/resources/localization/domain'.
      */
+    @XmlElementWrapper(name = "labels")
+    @XmlElement(name = "label")
     public List<Label> getLabels() {
         return labels;
     }

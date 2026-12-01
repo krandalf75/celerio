@@ -21,6 +21,9 @@ import lombok.ToString;
 import org.springframework.util.Assert;
 
 import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.bind.annotation.XmlElementWrapper;
+import javax.xml.bind.annotation.XmlElement;
 
 import java.util.List;
 
@@ -34,6 +37,7 @@ import static org.springframework.util.StringUtils.hasLength;
  */
 @Setter
 @ToString
+@XmlType(propOrder = {"properties", "filenames", "templates"})
 public class Pack {
     private String name;
     private String path;
@@ -100,6 +104,8 @@ public class Pack {
     public boolean hasPackOrder() {
         return order != null;
     }
+    @XmlElementWrapper(name = "properties")
+    @XmlElement(name = "property")
 
     public List<MetaAttribute> getProperties() {
         return properties;
@@ -113,6 +119,8 @@ public class Pack {
     /*
      * Control the generation output by filtering the generated files based on their filename.
      */
+    @XmlElementWrapper(name = "filenames")
+    @XmlElement(name = "filename")
     public List<Pattern> getFilenames() {
         return filenames;
     }
@@ -132,6 +140,8 @@ public class Pack {
     /*
      * Control the generation output by filtering the execution of the generation templates based on their filename.
      */
+    @XmlElementWrapper(name = "templates")
+    @XmlElement(name = "template")
     public List<Pattern> getTemplates() {
         return templates;
     }

@@ -16,6 +16,8 @@
 
 package com.jaxio.celerio.configuration.entity;
 
+import javax.xml.bind.annotation.XmlAttribute;
+
 import lombok.Setter;
 
 import javax.persistence.GenerationType;
@@ -30,6 +32,7 @@ public class GeneratedValue {
     /*
      * The name of the primary key generator to use
      */
+    @XmlAttribute(name = "generator")
     public String getGenerator() {
         return generator;
     }
@@ -41,6 +44,7 @@ public class GeneratedValue {
     /*
      * The primary key generation strategy that the persistence provider must use to generate the annotated entity primary key.
      */
+    @XmlAttribute(name = "strategy")
     public GenerationType getStrategy() {
         return strategy;
     }

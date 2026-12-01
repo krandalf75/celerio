@@ -22,6 +22,7 @@ import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlElementWrapper;
+import javax.xml.bind.annotation.XmlType;
 
 import java.util.List;
 
@@ -29,6 +30,7 @@ import static com.google.common.collect.Lists.newArrayList;
 
 @Data
 @XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(propOrder = {"properties", "entityContextProperties"})
 public class CelerioTemplateContext {
     @XmlElementWrapper(name = "properties")
     @XmlElement(name = "property")
