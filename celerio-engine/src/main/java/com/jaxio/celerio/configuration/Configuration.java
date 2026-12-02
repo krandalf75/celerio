@@ -39,7 +39,7 @@ import static com.jaxio.celerio.configuration.Util.nonNull;
 import static com.jaxio.celerio.configuration.entity.AssociationDirection.UNIDIRECTIONAL;
 import static org.apache.commons.lang.WordUtils.capitalize;
 
-@XmlType(propOrder = {"celerioTemplateContext", "packs", "modules", "customModules", "filenames", "templates", "tables", "sequences", "numberMappings", "dateMappings", "defaultEntityCacheConfig", "defaultManyToOneConfig", "defaultOneToManyConfig", "defaultOneToOneConfig", "defaultInverseOneToOneConfig", "defaultManyToManyConfig", "defaultInverseManyToManyConfig", "conventions", "metaAttributes", "generation", "headerComment", "restriction"})
+@XmlType(propOrder = {"applicationNameElement", "rootPackageElement", "celerioTemplateContext", "packs", "modules", "customModules", "filenames", "templates", "tables", "sequences", "numberMappings", "dateMappings", "defaultEntityCacheConfig", "defaultManyToOneConfig", "defaultOneToManyConfig", "defaultOneToOneConfig", "defaultInverseOneToOneConfig", "defaultManyToManyConfig", "defaultInverseManyToManyConfig", "conventions", "metaAttributes", "generation", "headerComment", "restriction"})
 public class Configuration {
     private static final boolean DEFAULT_ENABLE_ONE_TO_VIRTUAL_ONE = false;
 
@@ -467,6 +467,16 @@ public class Configuration {
         }
     }
 
+    /** Accepts the legacy element form while keeping attribute output canonical. */
+    @XmlElement(name = "applicationName")
+    public String getApplicationNameElement() {
+        return null;
+    }
+
+    public void setApplicationNameElement(String applicationName) {
+        setApplicationName(applicationName);
+    }
+
     /*
      * Specify the default root package for all the generated java code<br>
      * Example: com.mycompany
@@ -474,6 +484,16 @@ public class Configuration {
     @XmlAttribute(name = "rootPackage")
     public String getRootPackage() {
         return rootPackage;
+    }
+
+    /** Accepts the legacy element form while keeping attribute output canonical. */
+    @XmlElement(name = "rootPackage")
+    public String getRootPackageElement() {
+        return null;
+    }
+
+    public void setRootPackageElement(String rootPackage) {
+        setRootPackage(rootPackage);
     }
 
     public boolean has(Module module) {

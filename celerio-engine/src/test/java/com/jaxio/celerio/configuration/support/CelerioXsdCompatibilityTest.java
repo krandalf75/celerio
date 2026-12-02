@@ -16,6 +16,7 @@
 
 package com.jaxio.celerio.configuration.support;
 
+import com.jaxio.celerio.configuration.Celerio;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -73,6 +74,8 @@ public class CelerioXsdCompatibilityTest {
     private static final String SCHEMA_RESOURCE = "classpath:celerio.xsd";
     private static final String MATRIX_RESOURCE = "classpath:xsd-compat/binding-matrix.csv";
     private static final String CELERIO_FIXTURE = "classpath:xsd-compat/celerio-complete.xml";
+    private static final String CELERIO_ELEMENT_CONFIGURATION_FIXTURE =
+            "classpath:xsd-compat/celerio-configuration-elements.xml";
     private static final String METADATA_FIXTURE = "classpath:xsd-compat/metadata-complete.xml";
     private static final String PACK_FIXTURE = "classpath:xsd-compat/celerioPack-complete.xml";
     private static final String COMPLEX_TYPE = "complexType";
@@ -81,7 +84,7 @@ public class CelerioXsdCompatibilityTest {
     private static final String ELEMENT = "element";
     private static final String ATTRIBUTE = "attribute";
     private static final String XML_SCHEMA_NAMESPACE = XMLConstants.W3C_XML_SCHEMA_NS_URI;
-    private static final int EXPECTED_MATRIX_ROWS = 718;
+    private static final int EXPECTED_MATRIX_ROWS = 720;
 
     @Autowired
     private ApplicationContext applicationContext;
@@ -104,6 +107,34 @@ public class CelerioXsdCompatibilityTest {
     public void preservesCelerioConfigurationAcrossItsLoader() throws IOException, SAXException {
         Schema schema = loadSchema();
         assertRoundTrip(CELERIO_FIXTURE, celerioLoader, schema);
+    }
+
+    /**
+     * Reads applicationName and rootPackage when supplied as child elements.
+     *
+     * @throws Exception when validation, unmarshal, or remarshal fails
+     */
+    @Test
+    public void readsConfigurationValuesFromElements() throws Exception {
+        Schema schema = loadSchema();
+        String source = read(applicationContext.getResource(CELERIO_ELEMENT_CONFIGURATION_FIXTURE));
+        validate(schema, source);
+
+        Celerio celerio;
+        try (InputStream input = new ByteArrayInputStream(source.getBytes(StandardCharsets.UTF_8))) {
+            celerio = celerioLoader.load(input);
+        }
+
+        assertEquals("element-app", celerio.getConfiguration().getApplicationName());
+        assertEquals("com.example.element", celerio.getConfiguration().getRootPackage());
+
+        String serialized = celerioLoader.toXml(celerio);
+        validate(schema, serialized);
+        try (InputStream input = new ByteArrayInputStream(serialized.getBytes(StandardCharsets.UTF_8))) {
+            Celerio roundTrip = celerioLoader.load(input);
+            assertEquals("element-app", roundTrip.getConfiguration().getApplicationName());
+            assertEquals("com.example.element", roundTrip.getConfiguration().getRootPackage());
+        }
     }
 
     /**

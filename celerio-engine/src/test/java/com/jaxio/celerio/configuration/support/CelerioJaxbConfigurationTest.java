@@ -77,6 +77,8 @@ public class CelerioJaxbConfigurationTest {
             celerio = celerioLoader.load(input);
         }
 
+        assertEquals(SAMPLE_VALUE, celerio.getConfiguration().getApplicationName());
+        assertEquals(SAMPLE_VALUE, celerio.getConfiguration().getRootPackage());
         EntityConfig entityConfig = celerio.getEntityConfigs().get(0);
         assertEquals(SAMPLE_VALUE, entityConfig.getLabel());
         assertEquals(1, entityConfig.getColumnConfigs().size());

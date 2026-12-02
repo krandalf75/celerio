@@ -717,3 +717,5 @@ attribute,ATTRIBUTE:generation/@useMavenCelerioPlugin,useMavenCelerioPlugin,xs:b
 attribute,ATTRIBUTE:generation/@version,version,xs:string,com.jaxio.celerio.configuration.Generation,version,java.lang.String,CelerioLoader,celerio-complete.xml,xml-roundtrip,,,optional,,
 attribute,ATTRIBUTE:label/@lang,lang,xs:string,com.jaxio.celerio.configuration.entity.Label,lang,java.lang.String,CelerioLoader,celerio-complete.xml,xml-roundtrip,,,optional,,
 attribute,ATTRIBUTE:label/@value,value,xs:string,com.jaxio.celerio.configuration.entity.Label,value,java.lang.String,CelerioLoader,celerio-complete.xml,xml-roundtrip,,,optional,,
+element,ELEMENT:configuration/applicationName,applicationName,xs:string,com.jaxio.celerio.configuration.Configuration,applicationNameElement,java.lang.String,CelerioLoader,celerio-configuration-elements.xml,load-and-round-trip,0,1,,,
+element,ELEMENT:configuration/rootPackage,rootPackage,xs:string,com.jaxio.celerio.configuration.Configuration,rootPackageElement,java.lang.String,CelerioLoader,celerio-configuration-elements.xml,load-and-round-trip,0,1,,,

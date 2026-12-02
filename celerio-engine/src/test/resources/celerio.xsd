@@ -357,6 +357,8 @@
   </xs:complexType>
   <xs:complexType name="configuration">
     <xs:sequence>
+      <xs:element type="xs:string" name="applicationName" minOccurs="0"/>
+      <xs:element type="xs:string" name="rootPackage" minOccurs="0"/>
       <xs:element type="tns:celerioTemplateContext" name="celerioTemplateContext" minOccurs="0"/>
       <xs:element name="packs" minOccurs="0">
         <xs:complexType>

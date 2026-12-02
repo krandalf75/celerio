@@ -46,14 +46,19 @@ consumidora ni la publicació d'un artefacte.
   descarregat és
   `7eefd66b1fce214de2ab22f8410ef153db173a111de796367aacc0132348e48d`. Aquest
   recurs només serveix per validar fixtures del motor Celerio.
-- L'XSD complet declara 3 elements arrel (`celerio`, `metadata`, `celerioPack`),
-  51 tipus complexos, 23 tipus simples amb 253 valors enum, 176 declaracions
-  d'elements i 215 declaracions d'atributs. Els 51 tipus complexos són
-  accessibles des d'almenys un dels tres elements arrel.
+- L'XSD extern original declara 3 elements arrel (`celerio`, `metadata`,
+  `celerioPack`), 51 tipus complexos, 23 tipus simples amb 253 valors enum,
+  176 elements i 215 atributs. L'XSD local amplia el tipus `configuration`
+  amb dos elements opcionals (`applicationName`, `rootPackage`) per acceptar
+  tant les formes d'atribut com les d'element: 178 elements i 720 files totals
+  a la matriu. Els 51 tipus complexos són accessibles des d'almenys una arrel.
 - El diagnòstic del 2026-12-01 va observar amb Celerio 6.0.25 que l'XML del cas
   no carrega l'etiqueta ni les column configs, i que el lookup continua buit
   fins que es reconstrueix l'índex. La regressió ja queda coberta per proves
   versionades amb els loaders de producció.
+- `applicationName` i `rootPackage` dins `configuration` es poden llegir tant
+  com a atributs com com a elements. JAXB els unifica a les mateixes propietats;
+  el marshalling continua emetent la forma d'atribut.
 
 ## Objectiu i abast
 
@@ -88,12 +93,12 @@ consumidora ni la publicació d'un artefacte.
 
 | Punt | Decisió per al pla |
 |---|---|
-| Model XML | Preservar el format existent: `label` i `columnName` com a atributs; `columnConfigs` com a wrapper de `columnConfig`; elements d'associació i `labels` localitzats com a elements. |
+| Model XML | Preservar `label` i `columnName` com a atributs; `columnConfigs` com a wrapper; acceptar `applicationName` i `rootPackage` tant com a atributs com com a elements. |
 | Binding | Fer servir l'accés JAXB existent i mapar explícitament els atributs i elements que faltin. La implementació concreta es triarà en modificar el model, mantenint compatibilitat amb la resta de configuració. |
 | Índex de columnes | Reconstruir-lo després de l'unmarshal, amb un callback JAXB o un mecanisme equivalent que s'executi en la càrrega real. |
 | Validació d'entrada | Validar cada fixture amb el `celerio.xsd` local i després carregar-lo amb el loader de producció corresponent. Aquesta validació pertany a les proves; no canvia el comportament del marshaller de producció amb XML invàlid. |
 | Cobertura de l'esquema | Mantenir una matriu completa de totes les declaracions XSD cap a tipus/propietats Java, loaders i asserts. Cap element, atribut o valor enum queda sense prova o excepció justificada. |
-| XSD | Fer servir `celerio-engine/src/test/resources/celerio.xsd`, descarregat de la URL indicada a l'estat observat i identificat pel SHA-256 registrat. Les proves no dependran d'un checkout extern. |
+| XSD | Fer servir la còpia local descarregada i identificada pel SHA-256 registrat, ampliada amb els dos elements alternatius de `configuration`; les proves no dependran d'un checkout extern. |
 | Lliurament | El resultat d'aquest pla és codi i proves a Celerio. La revisió, el merge i la publicació queden fora d'aquest pla. |
 
 ## Fases
@@ -113,7 +118,7 @@ repositori Celerio.
   o cardinalitats que ho requereixin.
 - [x] Afegir `celerio-engine/src/test/resources/xsd-compat/binding-matrix.csv`
   amb una fila per a cadascuna de les 51 declaracions de tipus complex, 23 de
-  tipus simple, 176 d'elements, 215 d'atributs i 253 valors enum. Registrar-hi
+  tipus simple, 178 d'elements, 215 d'atributs i 253 valors enum. Registrar-hi
   el path XML/tipus XSD, tipus/propietat Java, loader, fixture i assert; incloure
   també `minOccurs`/`maxOccurs` i els atributs required/default/fixed quan
   s'apliquin. Qualsevol declaració no representada al model ha de tenir una
@@ -179,7 +184,7 @@ amb el lookup.
 
 - [x] Revisar cada fila de `xsd-compat/binding-matrix.csv` i alinear el mapping
   JAXB de totes les classes del model amb l'XSD complet: 51 tipus complexos,
-  176 elements, 215 atributs i 253 valors enum. No limitar la correcció a
+  178 elements, 215 atributs i 253 valors enum. No limitar la correcció a
   `EntityConfig`/`ColumnConfig` ni als camps del fixture mínim.
 - [x] Per a cada discrepància, afegir el mapping JAXB corresponent o documentar
   i provar que el camp és derivat/no s'ha de deserialitzar. No deixar cap
@@ -277,7 +282,7 @@ Celerio.
   columna segons l'XSD de referència.
 - [x] Els tres elements arrel de l'XSD es validen i es carreguen amb el loader
   corresponent.
-- [x] Totes les 176 declaracions d'elements, 215 declaracions d'atributs i 253
+- [x] Totes les 178 declaracions d'elements, 215 declaracions d'atributs i 253
   valors enum, a més dels 51 tipus complexos i 23 tipus simples, queden coberts
   a la matriu i a les proves o tenen una excepció justificada; no hi ha camps
   ignorats accidentalment per manca d'anotacions.
@@ -308,3 +313,4 @@ Celerio.
 | 2026-12-01 | Revisió i abast | Completat | Confirmat que aquest checkout és Celerio 6.0.25; no contenia XSD abans de descarregar la còpia de referència. |
 | 2026-12-01 | Fase 0, recurs XSD | Completat | Descarregat de `https://github.com/jaxio/celerio-angular-quickstart/blob/master/quickstart-conf/celerio.xsd`; SHA-256 `7eefd66b1fce214de2ab22f8410ef153db173a111de796367aacc0132348e48d`. |
 | 2026-12-01 | Fases 0–3 | Completat | Tres fixtures validats amb `celerio.xsd` i carregats pels loaders reals; round-trip sense pèrdua; matriu completa de 718 declaracions; proves de `EntityFactory`; `./mvnw test` passa; `git diff --check` net. |
+| 2026-12-02 | Compatibilitat de `configuration` | Completat | `applicationName` i `rootPackage` es llegeixen com a atributs o elements; l'XSD local i la matriu cobreixen 720 declaracions; proves dirigides i `./mvnw test` passen en ambdós checkouts. |
